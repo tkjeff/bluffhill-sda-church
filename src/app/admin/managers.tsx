@@ -14,31 +14,31 @@ if(!cfg[tab])return <Extras d={d} tab={tab} save={save}/>;
 const c=cfg[tab];const list=c.list.filter((x:any)=>JSON.stringify(x).toLowerCase().includes(q.toLowerCase()));
 return <div className="mt-6 grid gap-6 xl:grid-cols-[420px_1fr]">
 <form className="h-fit rounded-3xl bg-white p-6 shadow-sm" onSubmit={async e=>{e.preventDefault();await save({type:c.type,...f},f.id?"Updated.":"Saved as "+(f.status||"draft")+".");setF({status:"draft"})}}>
-<h3 className="text-2xl font-black text-[#4a1020]">{f.id?"Edit":"Add"} {tab.slice(0,-1)}</h3>
-{c.fields.map(([k,label]:any)=>k==="image"||k==="video"||k==="link"?<div key={k} className="mt-4"><MediaUpload label={label} video={k!=="image"} value={f[k]||""} onChange={(v:string)=>setF({...f,[k]:v})}/></div>:<label key={k} className="mt-4 block"><span className="text-sm font-black text-[#4a1020]">{label}</span>
-{k==="description"||k==="body"||k==="excerpt"?<textarea rows={4} value={f[k]||""} onChange={e=>setF({...f,[k]:e.target.value})} className="mt-1 w-full rounded-xl border border-rose-200 p-3"/>:
-<input value={f[k]||""} onChange={e=>setF({...f,[k]:e.target.value})} className="mt-1 w-full rounded-xl border border-rose-200 p-3"/>}</label>)}
-<label className="mt-4 block"><span className="text-sm font-black text-[#4a1020]">Status</span>
-<select value={f.status||"draft"} onChange={e=>setF({...f,status:e.target.value})} className="mt-1 w-full rounded-xl border border-rose-200 bg-white p-3">
+<h3 className="text-2xl font-black text-[#123D2A]">{f.id?"Edit":"Add"} {tab.slice(0,-1)}</h3>
+{c.fields.map(([k,label]:any)=>k==="image"||k==="video"||k==="link"?<div key={k} className="mt-4"><MediaUpload label={label} video={k!=="image"} value={f[k]||""} onChange={(v:string)=>setF({...f,[k]:v})}/></div>:<label key={k} className="mt-4 block"><span className="text-sm font-black text-[#123D2A]">{label}</span>
+{k==="description"||k==="body"||k==="excerpt"?<textarea rows={4} value={f[k]||""} onChange={e=>setF({...f,[k]:e.target.value})} className="mt-1 w-full rounded-xl border border-emerald-100 p-3"/>:
+<input value={f[k]||""} onChange={e=>setF({...f,[k]:e.target.value})} className="mt-1 w-full rounded-xl border border-emerald-100 p-3"/>}</label>)}
+<label className="mt-4 block"><span className="text-sm font-black text-[#123D2A]">Status</span>
+<select value={f.status||"draft"} onChange={e=>setF({...f,status:e.target.value})} className="mt-1 w-full rounded-xl border border-emerald-100 bg-white p-3">
 <option value="draft">Draft, not live</option><option value="published">Published live, Admin only</option></select></label>
 
-<div className="mt-5 flex gap-2"><button className="rounded-full bg-[#7f1d2d] px-6 py-3 font-black text-white">{f.id?"Update":"Save"}</button>
+<div className="mt-5 flex gap-2"><button className="rounded-full bg-[#087443] px-6 py-3 font-black text-white">{f.id?"Update":"Save"}</button>
 {f.id&&<button type="button" onClick={()=>setF({status:"draft"})} className="rounded-full bg-slate-100 px-6 py-3 font-black">Cancel Edit</button>}</div>
 </form>
 <div className="rounded-3xl bg-white p-6 shadow-sm">
-<input value={q} onChange={e=>setQ(e.target.value)} placeholder={"Search "+tab.toLowerCase()+"..."} className="w-full rounded-xl border border-rose-200 p-3"/>
-<p className="mt-3 text-sm font-bold text-slate-500">{list.length} item(s)</p>
-<div className="mt-4 grid gap-4 md:grid-cols-2">{list.map((x:any)=><article key={x.id} className="overflow-hidden rounded-2xl ring-1 ring-rose-100">
+<input value={q} onChange={e=>setQ(e.target.value)} placeholder={"Search "+tab.toLowerCase()+"..."} className="w-full rounded-xl border border-emerald-100 p-3"/>
+<p className="mt-3 text-sm font-bold text-[#26332B]/60">{list.length} item(s)</p>
+<div className="mt-4 grid gap-4 md:grid-cols-2">{list.map((x:any)=><article key={x.id} className="overflow-hidden rounded-2xl ring-1 ring-emerald-50">
 {x.image&&<img src={x.image} alt="" className="h-40 w-full object-cover"/>}
-<div className="p-4"><span className={"rounded-full px-3 py-1 text-xs font-black uppercase "+((x.status||"published")==="published"?"bg-rose-100 text-rose-800":"bg-rose-100 text-rose-800")}>{x.status||"published"}</span>
-<h4 className="mt-2 text-xl font-black text-[#4a1020]">{x[c.title]}</h4>
-<p className="mt-1 line-clamp-3 text-sm text-slate-600">{x.description||x.excerpt||x.body||""}</p>
-<p className="mt-1 text-sm text-slate-500">{x.date||""} {x.location||x.preacher||x.leader||""}</p>
+<div className="p-4"><span className={"rounded-full px-3 py-1 text-xs font-black uppercase "+((x.status||"published")==="published"?"bg-emerald-50 text-rose-800":"bg-emerald-50 text-rose-800")}>{x.status||"published"}</span>
+<h4 className="mt-2 text-xl font-black text-[#123D2A]">{x[c.title]}</h4>
+<p className="mt-1 line-clamp-3 text-sm text-[#26332B]/70">{x.description||x.excerpt||x.body||""}</p>
+<p className="mt-1 text-sm text-[#26332B]/60">{x.date||""} {x.location||x.preacher||x.leader||""}</p>
 <div className="mt-4 flex flex-wrap gap-2">
-<button onClick={()=>setF({...x})} className="rounded-full bg-[#4a1020] px-4 py-2 text-sm font-black text-white">Edit</button>
-{(x.status||"published")!=="published"&&<button onClick={()=>save({type:c.pub,id:x.id},"Published live.")} className="rounded-full bg-[#7f1d2d] px-4 py-2 text-sm font-black text-white">Publish</button>}
+<button onClick={()=>setF({...x})} className="rounded-full bg-[#123D2A] px-4 py-2 text-sm font-black text-white">Edit</button>
+{(x.status||"published")!=="published"&&<button onClick={()=>save({type:c.pub,id:x.id},"Published live.")} className="rounded-full bg-[#087443] px-4 py-2 text-sm font-black text-white">Publish</button>}
 {c.dup&&<button onClick={()=>save({type:c.dup,id:x.id},"Duplicated as draft.")} className="rounded-full bg-slate-100 px-4 py-2 text-sm font-black">Duplicate</button>}
 <button onClick={()=>{if(confirm("Delete permanently?"))save({type:c.del,id:x.id},"Deleted.")}} className="rounded-full bg-red-100 px-4 py-2 text-sm font-black text-red-700">Delete</button>
 </div></div></article>)}
-{!list.length&&<p className="rounded-xl bg-rose-50 p-5 font-bold text-slate-600">Nothing yet. Add first one on left.</p>}
+{!list.length&&<p className="rounded-xl bg-#F3F8F4 p-5 font-bold text-[#26332B]/70">Nothing yet. Add first one on left.</p>}
 </div></div></div>}

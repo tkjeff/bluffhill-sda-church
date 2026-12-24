@@ -6,18 +6,18 @@ useEffect(()=>{fetch("/api/public").then(r=>r.json()).then(j=>setLatest((j.sermo
 useEffect(()=>{document.querySelectorAll("article").forEach((a:any)=>{a.style.display=a.innerText.toLowerCase().includes(q.toLowerCase())?"":"none"})},[q]);
 const yt=latest?.link?.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/live\/)([\w-]+)/)?.[1];
 return <section className="mx-auto max-w-[1500px] px-6 pt-14">
-<div className="rounded-3xl bg-[#4a1020] p-7 text-white">
-<p className="font-extrabold tracking-[.3em] text-rose-300">SERMON LIBRARY</p>
+<div className="rounded-3xl bg-[#123D2A] p-7 text-white">
+<p className="font-extrabold tracking-[.3em] text-emerald-200">SERMON LIBRARY</p>
 <h2 className="mt-2 text-4xl font-black">Search Sermons</h2>
 <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search title, scripture, topic, preacher..." className="mt-5 w-full rounded-full bg-white p-4 text-lg text-slate-800"/>
 <div className="mt-4 flex flex-wrap gap-2">{["Sabbath","Prophecy","Prayer","Faith","Family","Health","Second Coming"].map(x=><button key={x} onClick={()=>setQ(x)} className="rounded-full bg-white/15 px-4 py-2 font-bold">{x}</button>)}
-{q&&<button onClick={()=>setQ("")} className="rounded-full bg-white px-4 py-2 font-black text-[#4a1020]">Show All</button>}</div></div>
-{latest&&<div className="mt-8 overflow-hidden rounded-3xl bg-[#fdf3f5] shadow-sm">
+{q&&<button onClick={()=>setQ("")} className="rounded-full bg-white px-4 py-2 font-black text-[#123D2A]">Show All</button>}</div></div>
+{latest&&<div className="mt-8 overflow-hidden rounded-3xl bg-[#F3F8F4] shadow-sm">
 {yt?<iframe title={latest.title} src={"https://www.youtube.com/embed/"+yt} className="aspect-video w-full" allowFullScreen/>:
 latest.link&&String(latest.link).startsWith("data:video")?<video src={latest.link} controls className="aspect-video w-full bg-black"/>:
 latest.image&&<img src={latest.image} alt="" className="h-80 w-full object-cover"/>}
-<div className="p-7"><p className="font-extrabold tracking-widest text-[#9f2438]">LATEST SERMON</p>
-<h3 className="mt-2 text-4xl font-black text-[#3b0d1a]">{latest.title}</h3>
-<p className="mt-2 font-bold text-slate-600">{[latest.preacher,latest.date,latest.scripture].filter(Boolean).join(" | ")}</p>
-<p className="mt-3 leading-relaxed text-slate-600">{latest.description}</p></div></div>}
+<div className="p-7"><p className="font-extrabold tracking-widest text-[#168653]">LATEST SERMON</p>
+<h3 className="mt-2 text-4xl font-black text-[#123D2A]">{latest.title}</h3>
+<p className="mt-2 font-bold text-[#26332B]/70">{[latest.preacher,latest.date,latest.scripture].filter(Boolean).join(" | ")}</p>
+<p className="mt-3 leading-relaxed text-[#26332B]/70">{latest.description}</p></div></div>}
 </section>}

@@ -16,24 +16,24 @@ const news:any[]=[
 ["OneVoice27 Launched in Zimbabwe","Mission","25 July 2026 - Kwekwe","/onevoice27-zim.jpg","More than 1,200 pastors, elders, institutional leaders and digital evangelists gathered for the OneVoice27 launch, part of the SID rollout ahead of the global September 2027 emphasis: All Things New, Hope Starts Here."],
 ["New Borehole Ends Deadly River Treks for Village","Community Service","2026 - Zimbabwe","/hero.jpg","Adventist community service brought clean water closer to Mhene Village, ending dangerous river treks and showing Christs love in practical ways."],
 ["World Church President Calls for Mission Urgency","World Church","December 2026","/sermon-pastor.jpg","General Conference President Erton Kohler urged greater evangelistic zeal as divisions worldwide mobilise members, churches and schools for OneVoice27, commemorating 2,000 years since Jesus baptism."]];
-export default function News(){return <main className="relative text-[#3b0d1a]"><CmsItems kind="posts"/>
+export default function News(){return <main className="relative text-[#123D2A]"><CmsItems kind="posts"/>
 <div className="fixed inset-0 -z-10 overflow-hidden"><img src="/sermon-congregation.jpg" alt="" className="h-full w-full scale-110 object-cover blur-[3px] motion-img"/><div className="absolute inset-0 bg-white/84"/><img src="/logo.webp" alt="" className="absolute left-1/2 top-1/2 w-[min(80vw,640px)] -translate-x-1/2 -translate-y-1/2 opacity-[0.07] blur-[1px]"/></div>
-<section className="relative overflow-hidden"><img src="/onevoice27-zim.jpg" alt="Adventist news Zimbabwe" className="absolute inset-0 h-full w-full object-cover motion-img"/><div className="absolute inset-0 bg-gradient-to-r from-[#2a0812]/95 via-[#3b0d1a]/85 to-transparent"/>
-<div className="relative mx-auto max-w-[1300px] px-6 py-28 text-white"><p className="font-extrabold tracking-[.3em] text-rose-300">Bluff Hill NEWS</p>
+<section className="relative overflow-hidden"><img src="/onevoice27-zim.jpg" alt="Adventist news Zimbabwe" className="absolute inset-0 h-full w-full object-cover motion-img"/><div className="absolute inset-0 bg-gradient-to-r from-[#123D2A]/95 via-[#123D2A]/85 to-transparent"/>
+<div className="relative mx-auto max-w-[1300px] px-6 py-28 text-white"><p className="font-extrabold tracking-[.3em] text-emerald-200">Bluff Hill NEWS</p>
 <h1 className="mt-5 max-w-3xl text-6xl font-normal leading-tight">God Is Moving in Zimbabwe and Beyond</h1>
-<p className="mt-6 max-w-2xl text-xl leading-relaxed text-rose-100">Stories of mission, youth, education, health, media and community service from Bluff Hill, Zimbabwe and the world church.</p></div></section>
+<p className="mt-6 max-w-2xl text-xl leading-relaxed text-emerald-50">Stories of mission, youth, education, health, media and community service from Bluff Hill, Zimbabwe and the world church.</p></div></section>
 
 <section className="mx-auto max-w-[1300px] px-6 py-20">
 <article className="grid items-center gap-10 lg:grid-cols-2"><img src={news[0][3]} alt={news[0][0]} className="h-[440px] w-full rounded-t-[10rem] rounded-b-3xl object-cover shadow-xl motion-img"/>
-<div className="rounded-3xl bg-white/92 p-9 shadow-sm backdrop-blur"><p className="font-extrabold tracking-widest text-[#9f2438]">TOP STORY - {news[0][2]}</p>
-<h2 className="mt-3 text-5xl font-normal leading-tight">{news[0][0]}</h2><p className="mt-5 text-lg leading-loose text-slate-600">{news[0][4]}</p></div></article>
+<div className="rounded-3xl bg-white/92 p-9 shadow-sm backdrop-blur"><p className="font-extrabold tracking-widest text-[#168653]">TOP STORY - {news[0][2]}</p>
+<h2 className="mt-3 text-5xl font-normal leading-tight">{news[0][0]}</h2><p className="mt-5 text-lg leading-loose text-[#26332B]/70">{news[0][4]}</p></div></article>
 
 <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{news.slice(1).map((n:any)=><article key={n[0]} className="overflow-hidden rounded-3xl bg-white/92 shadow-sm backdrop-blur transition hover:-translate-y-1 hover:shadow-lg">
 <img src={n[3]} alt={n[0]} className="h-52 w-full rounded-t-[4rem] object-cover motion-img"/><div className="p-7">
-<p className="font-extrabold tracking-widest text-[#9f2438]">{n[1].toUpperCase()}</p><h3 className="mt-2 text-2xl leading-snug text-[#7f1d2d]">{n[0]}</h3>
-<p className="mt-2 font-bold text-slate-500">{n[2]}</p><p className="mt-3 leading-relaxed text-slate-600">{n[4]}</p></div></article>)}</div>
+<p className="font-extrabold tracking-widest text-[#168653]">{n[1].toUpperCase()}</p><h3 className="mt-2 text-2xl leading-snug text-[#087443]">{n[0]}</h3>
+<p className="mt-2 font-bold text-[#26332B]/60">{n[2]}</p><p className="mt-3 leading-relaxed text-[#26332B]/70">{n[4]}</p></div></article>)}</div>
 
-<div className="mt-16 rounded-3xl bg-[#7f1d2d] p-10 text-center text-white"><h2 className="text-4xl">Follow Adventist News</h2>
-<p className="mx-auto mt-4 max-w-2xl text-lg text-rose-100">For official stories from Zimbabwe, the SID and the world church, visit Adventist News Network and SID News. Bluff Hill Communication will publish local stories here through the Admin Dashboard.</p>
-<div className="mt-8 flex flex-wrap justify-center gap-4"><a href="https://adventist.news" target="_blank" className="rounded-full bg-white px-8 py-4 font-black text-[#7f1d2d]">Adventist News</a><a href="https://news.sid.adventist.africa" target="_blank" className="rounded-full border-2 border-white px-8 py-4 font-black">SID News</a><a href="/events" className="rounded-full border-2 border-white px-8 py-4 font-black">Bluff Hill Events</a></div></div>
+<div className="mt-16 rounded-3xl bg-[#087443] p-10 text-center text-white"><h2 className="text-4xl">Follow Adventist News</h2>
+<p className="mx-auto mt-4 max-w-2xl text-lg text-emerald-50">For official stories from Zimbabwe, the SID and the world church, visit Adventist News Network and SID News. Bluff Hill Communication will publish local stories here through the Admin Dashboard.</p>
+<div className="mt-8 flex flex-wrap justify-center gap-4"><a href="https://adventist.news" target="_blank" className="rounded-full bg-white px-8 py-4 font-black text-[#087443]">Adventist News</a><a href="https://news.sid.adventist.africa" target="_blank" className="rounded-full border-2 border-white px-8 py-4 font-black">SID News</a><a href="/events" className="rounded-full border-2 border-white px-8 py-4 font-black">Bluff Hill Events</a></div></div>
 </section></main>}

@@ -8,19 +8,19 @@ export default function Hero(){const [i,setI]=useState(0);const [cms,setCms]=use
 useEffect(()=>{const t=setInterval(()=>setI(v=>(v+1)%activeSlides.length),5200);return ()=>clearInterval(t)},[]);
 return <section className="relative overflow-hidden" style={{borderRadius:"0 0 56px 56px",margin:0}}>
 {cms.heroVideo?<video src={cms.heroVideo} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover"/>:activeSlides.map((s,k)=><img key={s.img} src={s.img} alt={s.tag} className="absolute inset-0 h-full w-full object-cover transition-opacity duration-[1600ms]" style={{opacity:k===i?1:0,animation:k===i?"kenburns 7s ease-in-out both":"none"}}/>)}
-<div className="absolute inset-0 bg-gradient-to-r from-[#2a0812]/97 via-[#3b0d1a]/88 to-[#3b0d1a]/15"/>
-<div className="absolute inset-0 bg-gradient-to-t from-[#2a0812]/85 via-transparent to-transparent"/>
+<div className="absolute inset-0 bg-gradient-to-r from-[#123D2A]/97 via-[#123D2A]/88 to-[#123D2A]/15"/>
+<div className="absolute inset-0 bg-gradient-to-t from-[#123D2A]/85 via-transparent to-transparent"/>
 <div className="relative mx-auto max-w-[1500px] px-6 py-32 lg:py-44"><div className="max-w-3xl">
-<p className="font-extrabold tracking-[.35em] text-rose-300">WELCOME TO BLUFF HILL</p>
+<p className="font-extrabold tracking-[.35em] text-emerald-200">WELCOME TO BLUFF HILL</p>
 <h1 className="mt-4 serif text-6xl font-normal leading-[1.02] text-white sm:text-7xl lg:text-8xl">{safeTitle||<>Bluff Hill<br/>SDA Church</>}</h1>
-<p className="serif mt-6 text-3xl italic leading-snug text-rose-100">{safeSub||<>Growing in Faith. Living in Hope.<br/>Sharing Gods Love.</>}</p>
+<p className="serif mt-6 text-3xl italic leading-snug text-emerald-50">{safeSub||<>Growing in Faith. Living in Hope.<br/>Sharing Gods Love.</>}</p>
 <div className="mt-9 grid max-w-2xl grid-cols-3 gap-3">{/* BLUFF STATS */}
-{[["Sabbath","Worship"],["2027","OneVoice27"],["Family","For Everyone"]].map(x=><div key={x[0]} className="rounded-3xl border border-white/20 bg-white/10 px-5 py-4 backdrop-blur-md"><b className="serif block text-3xl text-white">{x[0]}</b><span className="text-xs font-extrabold uppercase tracking-widest text-rose-200">{x[1]}</span></div>)}
+{[["Sabbath","Worship"],["2027","OneVoice27"],["Family","For Everyone"]].map(x=><div key={x[0]} className="rounded-3xl border border-white/20 bg-white/10 px-5 py-4 backdrop-blur-md"><b className="serif block text-3xl text-white">{x[0]}</b><span className="text-xs font-extrabold uppercase tracking-widest text-emerald-100">{x[1]}</span></div>)}
 </div>
 <p key={i} className="mt-6 inline-block rounded-full bg-white/15 px-5 py-2.5 font-extrabold text-white backdrop-blur">{activeSlides[i].tag} | {activeSlides[i].line}</p>
 <div className="mt-9 flex flex-wrap gap-4">
-<a href="/churches" className="rounded-full bg-white px-9 py-4 font-black text-[#4a1020] shadow-xl hover:-translate-y-0.5">Join Us This Sabbath</a>
-<a href="/resources" className="rounded-full border-2 border-white bg-[#4a1020] px-9 py-4 font-black text-white backdrop-blur hover:-translate-y-0.5">Watch Sermons</a>
-<a href="/events" className="rounded-full bg-rose-600 px-9 py-4 font-black text-white shadow-xl hover:-translate-y-0.5">OneVoice27</a></div>
-<div className="mt-12 flex gap-3">{activeSlides.map((s,k)=><button key={s.tag} aria-label={s.tag} onClick={()=>setI(k)} className="h-2 cursor-pointer rounded-full transition-all duration-500" style={{width:k===i?52:22,background:k===i?"#a4133c":"rgba(255,255,255,.45)"}}/>)}</div>
+<a href="/churches" className="rounded-full bg-white px-9 py-4 font-black text-[#123D2A] shadow-xl hover:-translate-y-0.5">Join Us This Sabbath</a>
+<a href="/resources" className="rounded-full border-2 border-white bg-[#123D2A] px-9 py-4 font-black text-white backdrop-blur hover:-translate-y-0.5">Watch Sermons</a>
+<a href="/events" className="rounded-full bg-emerald-700 px-9 py-4 font-black text-white shadow-xl hover:-translate-y-0.5">OneVoice27</a></div>
+<div className="mt-12 flex gap-3">{activeSlides.map((s,k)=><button key={s.tag} aria-label={s.tag} onClick={()=>setI(k)} className="h-2 cursor-pointer rounded-full transition-all duration-500" style={{width:k===i?52:22,background:k===i?"#087443":"rgba(255,255,255,.45)"}}/>)}</div>
 </div></div></section>}
