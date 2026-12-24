@@ -77,3 +77,14 @@ main .text-slate-600{color:#166534!important}
 main .text-\[\#9f2438\]{color:#7f1d2d!important}
 main .bg-white{box-shadow:0 14px 36px rgba(21,128,61,.14)}
 footer{background:#2a0812!important}
+
+/* BLUFF BEAUTY */
+html{scroll-behavior:smooth}body{background:#fff;color:#2a0812;-webkit-font-smoothing:antialiased}
+::selection{background:#a4133c;color:#fff}
+::-webkit-scrollbar{width:11px}::-webkit-scrollbar-track{background:#fdf3f5}::-webkit-scrollbar-thumb{background:linear-gradient(#9f2438,#2a0812);border-radius:99px}
+h1,h2{letter-spacing:-.02em}.serif{font-family:Georgia,'Times New Roman',serif}
+main img{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+main a{transition:all .35s cubic-bezier(.2,.8,.2,1)}
+main article{transition:transform .45s,box-shadow .45s}
+main article:hover{transform:translateY(-8px);box-shadow:0 28px 60px -22px rgba(42,8,18,.35)}
+main article:hover img{transform:scale(1.06)}

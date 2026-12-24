@@ -10,10 +10,13 @@ return <section className="relative overflow-hidden" style={{borderRadius:"0 0 5
 {cms.heroVideo?<video src={cms.heroVideo} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover"/>:activeSlides.map((s,k)=><img key={s.img} src={s.img} alt={s.tag} className="absolute inset-0 h-full w-full object-cover transition-opacity duration-[1600ms]" style={{opacity:k===i?1:0,animation:k===i?"kenburns 7s ease-in-out both":"none"}}/>)}
 <div className="absolute inset-0 bg-gradient-to-r from-[#2a0812]/97 via-[#3b0d1a]/88 to-[#3b0d1a]/15"/>
 <div className="absolute inset-0 bg-gradient-to-t from-[#2a0812]/85 via-transparent to-transparent"/>
-<div className="relative mx-auto max-w-[1500px] px-6 py-28 lg:py-36"><div className="max-w-3xl">
+<div className="relative mx-auto max-w-[1500px] px-6 py-32 lg:py-44"><div className="max-w-3xl">
 <p className="font-extrabold tracking-[.35em] text-rose-300">WELCOME TO BLUFF HILL</p>
-<h1 className="mt-4 text-6xl font-normal leading-[1.03] text-white sm:text-7xl lg:text-8xl">{safeTitle||<>Bluff Hill<br/>SDA Church</>}</h1>
+<h1 className="mt-4 serif text-6xl font-normal leading-[1.02] text-white sm:text-7xl lg:text-8xl">{safeTitle||<>Bluff Hill<br/>SDA Church</>}</h1>
 <p className="serif mt-6 text-3xl italic leading-snug text-rose-100">{safeSub||<>Growing in Faith. Living in Hope.<br/>Sharing Gods Love.</>}</p>
+<div className="mt-9 grid max-w-2xl grid-cols-3 gap-3">{/* BLUFF STATS */}
+{[["Sabbath","Worship"],["2027","OneVoice27"],["Family","For Everyone"]].map(x=><div key={x[0]} className="rounded-3xl border border-white/20 bg-white/10 px-5 py-4 backdrop-blur-md"><b className="serif block text-3xl text-white">{x[0]}</b><span className="text-xs font-extrabold uppercase tracking-widest text-rose-200">{x[1]}</span></div>)}
+</div>
 <p key={i} className="mt-6 inline-block rounded-full bg-white/15 px-5 py-2.5 font-extrabold text-white backdrop-blur">{activeSlides[i].tag} | {activeSlides[i].line}</p>
 <div className="mt-9 flex flex-wrap gap-4">
 <a href="/churches" className="rounded-full bg-white px-9 py-4 font-black text-[#4a1020] shadow-xl hover:-translate-y-0.5">Join Us This Sabbath</a>
