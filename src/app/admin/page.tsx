@@ -16,7 +16,7 @@ const drafts=(d.events||[]).filter((x:any)=>x.status==="draft").length+(d.posts|
 const stats=[["Events",(d.events||[]).length],["News Stories",(d.posts||[]).length],["Prayer Requests",(d.prayers||[]).length],["Users",(d.users||[]).length],["Drafts Waiting",drafts],["Sermons",(d.sermons||[]).length]];
 const field=(k:string,label:string,area=false)=><label className="block"><span className="text-sm font-black text-[#4a1020]">{label}</span>{area?<textarea rows={4} value={home[k]||""} onChange={e=>setHome({...home,[k]:e.target.value})} className="mt-1 w-full rounded-xl border border-rose-200 bg-white p-3 text-slate-800"/>:<input value={home[k]||""} onChange={e=>setHome({...home,[k]:e.target.value})} className="mt-1 w-full rounded-xl border border-rose-200 bg-white p-3 text-slate-800"/>}</label>;
 return <main className="min-h-screen bg-[#fdf3f5] text-slate-800 lg:flex">
-<aside className="bg-[#4a1020] p-5 text-white lg:min-h-screen lg:w-72 lg:shrink-0">
+<aside className="bg-gradient-to-b from-[#2a0812] via-[#4a1020] to-[#7f1d2d] p-5 text-white lg:min-h-screen lg:w-72 lg:shrink-0">
 <p className="text-xs font-black tracking-[.25em] text-rose-300">BLUFF HILL SDA</p>
 <h1 className="mt-2 text-3xl font-black leading-tight">Church Control Centre</h1>
 <p className="mt-2 text-sm text-rose-100">Role: <b className="capitalize">{d.me?.role}</b></p>

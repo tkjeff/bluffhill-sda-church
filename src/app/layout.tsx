@@ -9,7 +9,10 @@ export default function RootLayout({children}:{children:React.ReactNode}){return
 <HeaderBrand/>
 <Nav/></div></header>
 {children}<Chatbot/>
-<footer className="bg-[#2a0812] text-rose-100"><div className="mx-auto grid max-w-[1500px] gap-10 px-6 py-14 md:grid-cols-5">
+<section className="bg-white px-6 py-16">{/* BLUFF FOOTER CTA */}<div className="mx-auto flex max-w-[1300px] flex-wrap items-center justify-between gap-8 rounded-[2.5rem] bg-gradient-to-r from-[#2a0812] to-[#7f1d2d] px-10 py-12 text-white shadow-2xl">
+<div><p className="font-black tracking-[.3em] text-rose-300">JOIN US THIS SABBATH</p><h2 className="serif mt-3 text-4xl lg:text-5xl">You Belong Here.</h2></div>
+<div className="flex gap-4"><a href="/visit" className="rounded-full bg-white px-8 py-4 font-black text-[#4a1020]">Plan Visit</a><a href="/prayer" className="rounded-full border-2 border-white px-8 py-4 font-black">Prayer</a></div></div></section>
+<footer className="bg-[#2a0812] text-rose-100"><div className="mx-auto grid max-w-[1500px] gap-12 px-6 py-20 md:grid-cols-5">
 
 <div><b className="text-white">Quick Links</b>{links.slice(0,6).map(l=><a key={l[0]} href={l[1]} className="mt-3 block hover:text-white">{l[0]}</a>)}</div>
 <FooterInfo/>
