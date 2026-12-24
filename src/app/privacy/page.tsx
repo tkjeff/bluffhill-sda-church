@@ -1,0 +1,3 @@
+"use client";
+import CmsPage from "../cms-page";
+export default function Page(){return <CmsPage k="page_privacy" def={{kicker:"PRIVACY",title:"Privacy Policy",intro:"How Bluff Hill SDA Church handles prayer requests, messages and website information.",heroImage:"/church.jpg",body:"Prayer requests and contact messages are private and seen only by authorised church admin for pastoral care and response.\n\nWe do not sell personal information. Newsletter emails are used only for church announcements, you may ask to be removed anytime.\n\nFor privacy questions, contact church office through Contact page."}}/>}

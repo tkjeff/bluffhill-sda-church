@@ -1,0 +1,23 @@
+"use client";import {useEffect,useState} from "react";
+const slides=[
+{img:"/hero1.jpg",tag:"PRAYER",line:"Holding hands in prayer, trusting God together."},
+{img:"/hero2.jpg",tag:"FAITH",line:"A house of prayer for all people."},
+{img:"/hero3.jpg",tag:"THE WORD",line:"Thy word is a lamp unto my feet."},
+{img:"/hero4.jpg",tag:"MASTER GUIDES",line:"Pathfinders and Master Guides, trained for service."}];
+export default function Hero(){const [i,setI]=useState(0);const [cms,setCms]=useState<any>({});useEffect(()=>{fetch("/api/public").then(r=>r.json()).then(j=>setCms(j.content?.find((c:any)=>c.key==="home")?.value||{})).catch(()=>{})},[]);const bad=(v:any)=>!v||/zimbabwe east|zeuc|seventh-day adventist church/i.test(String(v));const safeTitle=bad(cms.heroTitle)?null:cms.heroTitle;const safeSub=bad(cms.heroSubtitle)?null:cms.heroSubtitle;const activeSlides=cms.heroImage?[{...slides[0],img:cms.heroImage},...slides.slice(1)]:slides;
+useEffect(()=>{const t=setInterval(()=>setI(v=>(v+1)%activeSlides.length),5200);return ()=>clearInterval(t)},[]);
+return <section className="relative overflow-hidden" style={{borderRadius:"0 0 56px 56px",margin:0}}>
+{cms.heroVideo?<video src={cms.heroVideo} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover"/>:activeSlides.map((s,k)=><img key={s.img} src={s.img} alt={s.tag} className="absolute inset-0 h-full w-full object-cover transition-opacity duration-[1600ms]" style={{opacity:k===i?1:0,animation:k===i?"kenburns 7s ease-in-out both":"none"}}/>)}
+<div className="absolute inset-0 bg-gradient-to-r from-[#2a0812]/97 via-[#3b0d1a]/88 to-[#3b0d1a]/15"/>
+<div className="absolute inset-0 bg-gradient-to-t from-[#2a0812]/85 via-transparent to-transparent"/>
+<div className="relative mx-auto max-w-[1500px] px-6 py-28 lg:py-36"><div className="max-w-3xl">
+<p className="font-extrabold tracking-[.35em] text-rose-300">WELCOME TO BLUFF HILL</p>
+<h1 className="mt-4 text-6xl font-normal leading-[1.03] text-white sm:text-7xl lg:text-8xl">{safeTitle||<>Bluff Hill<br/>SDA Church</>}</h1>
+<p className="serif mt-6 text-3xl italic leading-snug text-rose-100">{safeSub||<>Growing in Faith. Living in Hope.<br/>Sharing Gods Love.</>}</p>
+<p key={i} className="mt-6 inline-block rounded-full bg-white/15 px-5 py-2.5 font-extrabold text-white backdrop-blur">{activeSlides[i].tag} | {activeSlides[i].line}</p>
+<div className="mt-9 flex flex-wrap gap-4">
+<a href="/churches" className="rounded-full bg-white px-9 py-4 font-black text-[#4a1020] shadow-xl hover:-translate-y-0.5">Join Us This Sabbath</a>
+<a href="/resources" className="rounded-full border-2 border-white bg-[#4a1020] px-9 py-4 font-black text-white backdrop-blur hover:-translate-y-0.5">Watch Sermons</a>
+<a href="/events" className="rounded-full bg-rose-600 px-9 py-4 font-black text-white shadow-xl hover:-translate-y-0.5">OneVoice27</a></div>
+<div className="mt-12 flex gap-3">{activeSlides.map((s,k)=><button key={s.tag} aria-label={s.tag} onClick={()=>setI(k)} className="h-2 cursor-pointer rounded-full transition-all duration-500" style={{width:k===i?52:22,background:k===i?"#a4133c":"rgba(255,255,255,.45)"}}/>)}</div>
+</div></div></section>}
