@@ -1,26 +1,18 @@
 "use client";import {useEffect,useState} from "react";
-const slides=[
-{img:"/hero1.jpg",tag:"PRAYER",line:"Holding hands in prayer, trusting God together."},
-{img:"/hero2.jpg",tag:"FAITH",line:"A house of prayer for all people."},
-{img:"/hero3.jpg",tag:"THE WORD",line:"Thy word is a lamp unto my feet."},
-{img:"/hero4.jpg",tag:"MASTER GUIDES",line:"Pathfinders and Master Guides, trained for service."}];
-export default function Hero(){const [i,setI]=useState(0);const [cms,setCms]=useState<any>({});useEffect(()=>{fetch("/api/public").then(r=>r.json()).then(j=>setCms(j.content?.find((c:any)=>c.key==="home")?.value||{})).catch(()=>{})},[]);const bad=(v:any)=>!v||/zimbabwe east|zeuc|seventh-day adventist church/i.test(String(v));const safeTitle=bad(cms.heroTitle)?null:cms.heroTitle;const safeSub=bad(cms.heroSubtitle)?null:cms.heroSubtitle;const activeSlides=cms.heroImage?[{...slides[0],img:cms.heroImage},...slides.slice(1)]:slides;
-useEffect(()=>{const t=setInterval(()=>setI(v=>(v+1)%activeSlides.length),5200);return ()=>clearInterval(t)},[]);
-return <section className="relative overflow-hidden" style={{borderRadius:"0 0 56px 56px",margin:0}}>
-{cms.heroVideo?<video src={cms.heroVideo} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover"/>:activeSlides.map((s,k)=><img key={s.img} src={s.img} alt={s.tag} className="absolute inset-0 h-full w-full object-cover transition-opacity duration-[1600ms]" style={{opacity:k===i?1:0,animation:k===i?"kenburns 7s ease-in-out both":"none"}}/>)}
-<div className="absolute inset-0 bg-gradient-to-r from-[#123D2A]/97 via-[#123D2A]/88 to-[#123D2A]/15"/>
-<div className="absolute inset-0 bg-gradient-to-t from-[#123D2A]/85 via-transparent to-transparent"/>
-<div className="relative mx-auto max-w-[1500px] px-6 py-32 lg:py-44"><div className="max-w-3xl">
-<p className="font-extrabold tracking-[.35em] text-emerald-200">WELCOME TO BLUFF HILL</p>
-<h1 className="mt-4 serif text-6xl font-normal leading-[1.02] text-white sm:text-7xl lg:text-8xl">{safeTitle||<>Bluff Hill<br/>SDA Church</>}</h1>
-<p className="serif mt-6 text-3xl italic leading-snug text-emerald-50">{safeSub||<>Growing in Faith. Living in Hope.<br/>Sharing Gods Love.</>}</p>
-<div className="mt-9 grid max-w-2xl grid-cols-3 gap-3">{/* BLUFF STATS */}
-{[["Sabbath","Worship"],["2027","OneVoice27"],["Family","For Everyone"]].map(x=><div key={x[0]} className="rounded-3xl border border-white/20 bg-white/10 px-5 py-4 backdrop-blur-md"><b className="serif block text-3xl text-white">{x[0]}</b><span className="text-xs font-extrabold uppercase tracking-widest text-emerald-100">{x[1]}</span></div>)}
-</div>
-<p key={i} className="mt-6 inline-block rounded-full bg-white/15 px-5 py-2.5 font-extrabold text-white backdrop-blur">{activeSlides[i].tag} | {activeSlides[i].line}</p>
-<div className="mt-9 flex flex-wrap gap-4">
-<a href="/churches" className="rounded-full bg-white px-9 py-4 font-black text-[#123D2A] shadow-xl hover:-translate-y-0.5">Join Us This Sabbath</a>
-<a href="/resources" className="rounded-full border-2 border-white bg-[#123D2A] px-9 py-4 font-black text-white backdrop-blur hover:-translate-y-0.5">Watch Sermons</a>
-<a href="/events" className="rounded-full bg-emerald-700 px-9 py-4 font-black text-white shadow-xl hover:-translate-y-0.5">OneVoice27</a></div>
-<div className="mt-12 flex gap-3">{activeSlides.map((s,k)=><button key={s.tag} aria-label={s.tag} onClick={()=>setI(k)} className="h-2 cursor-pointer rounded-full transition-all duration-500" style={{width:k===i?52:22,background:k===i?"#087443":"rgba(255,255,255,.45)"}}/>)}</div>
+const slides=["/hero1.jpg","/choir.jpg","/hero4.jpg","/bible-study.jpg"];
+export default function Hero(){const [i,setI]=useState(0);const [cms,setCms]=useState<any>({});
+useEffect(()=>{fetch("/api/public").then(r=>r.json()).then(j=>setCms(j.content?.find((c:any)=>c.key==="home")?.value||{})).catch(()=>{})},[]);
+useEffect(()=>{const t=setInterval(()=>setI(v=>(v+1)%slides.length),5200);return ()=>clearInterval(t)},[]);
+return <section className="bg-white text-[#123D2A]"><div className="mx-auto grid max-w-[1500px] lg:grid-cols-12">
+<div className="flex flex-col justify-center px-6 py-20 lg:col-span-5 lg:px-16 lg:py-32">
+<p className="flex items-center gap-4 text-xs font-black tracking-[.4em] text-[#087443]"><span className="h-px w-16 bg-[#087443]"/>WELCOME TO BLUFF HILL</p>
+<h1 className="serif mt-8 text-6xl leading-[.98] lg:text-8xl">Bluff Hill<br/><em className="text-[#087443]">SDA Church</em></h1>
+<p className="serif mt-8 text-3xl italic leading-snug text-[#26332B]/80">Growing in Faith. Living in Hope.<br/>Sharing Gods Love.</p>
+<div className="mt-10 flex flex-wrap gap-8 border-t border-[#123D2A]/15 pt-8">
+<a href="/visit" className="border-b-2 border-[#087443] pb-2 font-black text-[#087443]">Plan Your Visit ?</a>
+<a href="/resources" className="border-b-2 border-[#123D2A]/20 pb-2 font-black">Watch Sermons ?</a></div>
+<p className="mt-12 text-sm font-bold tracking-widest text-[#26332B]/60">SABBATH SCHOOL 9:00 &nbsp;|&nbsp; DIVINE WORSHIP 11:00</p></div>
+<div className="relative min-h-[560px] overflow-hidden lg:col-span-7 lg:min-h-[840px]">
+{cms.heroVideo?<video src={cms.heroVideo} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover"/>:slides.map((s,k)=><img key={s} src={k===0&&cms.heroImage?cms.heroImage:s} alt="Bluff Hill worship" className="absolute inset-0 h-full w-full object-cover transition-opacity duration-[1600ms]" style={{opacity:k===i?1:0}}/>)}
+<p className="absolute bottom-6 left-6 bg-white px-5 py-3 text-xs font-black tracking-[.3em] text-[#087443]">0{i+1} / 04 ? WORSHIP</p>
 </div></div></section>}

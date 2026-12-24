@@ -1,42 +1,38 @@
 import Hero from "./hero";import Countdown from "./countdown";import HomeExtra from "./home-extra";
-const mins=[["Youth Ministries","/event-youth.jpg","Young people trained for mission and service."],["Pathfinders","/event-pathfinder.jpg","Character, skills and faith for the next generation."],["Women Ministries","/event-women.jpg","Nurture, empower and reach out."],["Camp Meeting","/event-camp.jpg","Revival, fellowship and renewal."]];
-export default function Home(){return <main className="overflow-hidden bg-[#ffffff] text-[#102a43]">
+const index=[["01","Youth Ministries","Young people trained for mission and service.","/event-youth.jpg"],["02","Pathfinders","Character, skills and faith for the next generation.","/event-pathfinder.jpg"],["03","Women Ministries","Nurture, empower and reach out.","/event-women.jpg"],["04","Camp Meeting","Revival, fellowship and renewal.","/event-camp.jpg"]];
+export default function Home(){return <main className="bg-white text-[#26332B]">
 <Hero/><Countdown/>
-<section className="mx-auto grid max-w-[1400px] items-center gap-14 px-6 py-24 lg:grid-cols-2 lg:py-32">
-<div><p className="flex items-center gap-4 font-black tracking-[.35em] text-[#168653]"><span className="h-px w-14 bg-[#087443]"/>WELCOME TO Bluff Hill</p>
-<h2 className="serif mt-6 text-5xl leading-[1.05] text-[#123D2A] lg:text-7xl">A Church Family<br/><em className="text-[#168653]">for Everyone</em></h2>
-<p className="mt-7 max-w-xl text-xl leading-loose text-[#26332B]/70">Bluff Hill SDA Church serves families and our community with one mission: growing in faith, living in hope, and sharing Gods love.</p>
-<div className="mt-9 flex flex-wrap gap-4"><a href="/churches" className="rounded-full bg-[#087443] px-8 py-4 font-black text-white shadow-xl shadow-rose-900/20 hover:-translate-y-1">Discover Bluff Hill</a><a href="/visit" className="rounded-full border-2 border-[#087443] px-8 py-4 font-black text-[#087443] hover:bg-[#087443] hover:text-white">Plan Your Visit</a></div>
-<div className="mt-12 grid grid-cols-3 divide-x divide-emerald-50 border-y border-emerald-50 py-6 text-center">{[["Sabbath","Worship"],["Mission","OneVoice27"],["Service","Community"]].map(x=><div key={x[0]}><b className="serif block text-2xl text-[#123D2A]">{x[0]}</b><span className="text-xs font-black uppercase tracking-widest text-[#26332B]/60">{x[1]}</span></div>)}</div></div>
-<div className="relative"><img src="/praying.jpg" alt="Hands in prayer" className="h-[620px] w-full rounded-[3rem] object-cover shadow-2xl"/>
-<img src="/choir.jpg" alt="Choir worship" className="absolute -bottom-10 -left-6 hidden h-56 w-72 rounded-[2rem] border-8 border-white object-cover shadow-2xl md:block"/>
-<div className="absolute -right-3 top-8 rounded-3xl bg-[#123D2A]/90 px-6 py-5 text-white shadow-2xl backdrop-blur"><b className="serif text-2xl">OneVoice27</b><p className="text-sm font-bold text-emerald-200">Mission for All</p></div></div></section>
+<section className="mx-auto max-w-[1300px] px-6 py-24 lg:py-36"><p className="text-xs font-black tracking-[.4em] text-[#087443]">WELCOME HOME</p>
+<h2 className="serif mt-6 max-w-4xl text-5xl leading-[1.05] text-[#123D2A] lg:text-7xl">A Church Family <em className="text-[#087443]">for Everyone</em></h2>
+<div className="mt-16 grid gap-12 lg:grid-cols-12"><img src="/praying.jpg" alt="Church family praying" className="h-[540px] w-full object-cover lg:col-span-7"/>
+<div className="lg:col-span-5 lg:pt-24"><p className="text-xl leading-loose text-[#26332B]/70">We are a community of believers committed to following Jesus, studying the Bible, and serving our community. Whether you are exploring faith or looking for a church home, there is a place for you here.</p>
+<a href="/churches" className="mt-8 inline-block border-b-2 border-[#087443] pb-2 font-black text-[#087443]">Learn More About Us ?</a>
+<div className="mt-12 border-t border-[#123D2A]/15">{[["Sabbath School","Saturdays | 9:00 AM"],["Divine Worship","Saturdays | 11:00 AM"],["Prayer Meeting","Wednesdays | 6:00 PM"]].map(x=><div key={x[0]} className="flex justify-between border-b border-[#123D2A]/15 py-5"><b className="text-[#123D2A]">{x[0]}</b><span>{x[1]}</span></div>)}</div>
+<a href="/visit" className="mt-8 inline-block bg-[#087443] px-8 py-4 font-black text-white hover:bg-[#123D2A]">Plan Your Visit</a></div></div></section>
 
-<section className="bg-[#123D2A] py-24 text-white lg:py-32"><div className="mx-auto max-w-[1400px] px-6">
-<div className="flex flex-wrap items-end justify-between gap-6"><div><p className="font-black tracking-[.35em] text-[#087443]">GET CONNECTED</p><h2 className="serif mt-4 text-5xl lg:text-6xl">Ministries in Motion</h2></div><a href="/departments" className="rounded-full border border-white/30 px-7 py-3 font-black hover:bg-white hover:text-[#123D2A]">All Ministries</a></div>
-<div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">{mins.map((m,i)=><a key={m[0]} href="/departments" className={"group relative overflow-hidden rounded-[2rem] "+(i%2?"xl:translate-y-10":"")}>
-<img src={m[1]} alt={m[0]} className="h-[430px] w-full object-cover transition duration-700 group-hover:scale-110"/>
-<div className="absolute inset-0 bg-gradient-to-t from-[#123D2A] via-[#123D2A]/25 to-transparent"/><div className="absolute inset-x-0 bottom-0 p-7"><span className="text-[#087443]">0{i+1}</span><h3 className="serif mt-2 text-3xl">{m[0]}</h3><p className="mt-2 leading-relaxed text-emerald-50">{m[2]}</p></div></a>)}</div></div></section>
+<section className="border-y border-[#123D2A]/10 bg-[#F3F8F4]"><div className="mx-auto max-w-[1300px] px-6 py-24">
+<div className="flex items-end justify-between"><div><p className="text-xs font-black tracking-[.4em] text-[#087443]">GET CONNECTED</p><h2 className="serif mt-4 text-5xl text-[#123D2A] lg:text-6xl">Our Ministries</h2></div><a href="/departments" className="font-black text-[#087443]">All Ministries ?</a></div>
+<div className="mt-14">{index.map(m=><a key={m[0]} href="/departments" className="group grid items-center gap-6 border-t border-[#123D2A]/15 py-7 md:grid-cols-[70px_1fr_1fr_190px]">
+<span className="font-black text-[#087443]">{m[0]}</span><h3 className="serif text-3xl text-[#123D2A] group-hover:text-[#087443] lg:text-4xl">{m[1]}</h3><p className="text-lg text-[#26332B]/70">{m[2]}</p>
+<img src={m[3]} alt={m[1]} className="hidden h-24 w-full object-cover md:block"/></a>)}</div></div></section>
 
-<section className="mx-auto grid max-w-[1400px] items-center gap-12 px-6 py-24 lg:grid-cols-[1.25fr_.75fr] lg:py-32">
-<a href="/resources" className="group relative overflow-hidden rounded-[3rem] shadow-2xl"><img src="/preaching.jpg" alt="Pastor preaching" className="h-[520px] w-full object-cover transition duration-700 group-hover:scale-105"/>
-<div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"/><span className="absolute left-1/2 top-1/2 grid h-24 w-24 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white/95 text-3xl text-[#087443] shadow-2xl">?</span>
-<div className="absolute bottom-0 p-8 text-white"><p className="font-black tracking-[.3em] text-emerald-200">FEATURED SERMON</p><h3 className="serif mt-2 text-4xl">Be Inspired by Gods Word</h3></div></a>
-<div><p className="font-black tracking-[.35em] text-[#168653]">FAITH IN ACTION</p><h2 className="serif mt-5 text-5xl leading-tight text-[#123D2A]">Serving God.<br/>Serving People.</h2>
-<p className="mt-6 text-lg leading-loose text-[#26332B]/70">From Sabbath worship to community outreach, Bluff Hill churches are places of prayer, Bible study, youth training and compassionate service.</p>
-<div className="mt-8 space-y-4">{["Sabbath School 9:00 AM","Divine Worship 11:00 AM","Prayer Meeting Wednesday 6:00 PM"].map(x=><div key={x} className="flex items-center gap-4 rounded-2xl bg-white p-5 font-extrabold shadow-sm ring-1 ring-emerald-50"><span className="h-3 w-3 rounded-full bg-[#087443]"/>{x}</div>)}</div></div></section>
+<section className="mx-auto grid max-w-[1300px] gap-14 px-6 py-24 lg:grid-cols-12 lg:py-36">
+<div className="lg:col-span-5"><p className="text-xs font-black tracking-[.4em] text-[#087443]">LATEST SERMONS</p>
+<h2 className="serif mt-6 text-5xl leading-tight text-[#123D2A] lg:text-6xl">Be Inspired by <em className="text-[#087443]">Gods Word</em></h2>
+<p className="mt-7 text-xl leading-loose text-[#26332B]/70"><b>The Power of Prayer</b><br/>Pastor | Sabbath Sermon</p>
+<a href="/resources" className="mt-9 inline-block bg-[#087443] px-9 py-4 font-black text-white hover:bg-[#123D2A]">View All Sermons</a></div>
+<a href="/resources" className="group relative lg:col-span-7"><img src="/preaching.jpg" alt="Pastor preaching" className="h-[540px] w-full object-cover"/>
+<span className="absolute bottom-6 left-6 grid h-20 w-20 place-items-center rounded-full bg-white text-2xl text-[#087443] shadow-2xl">?</span></a></section>
 
-<section className="relative overflow-hidden"><img src="/onevoice27-zim.jpg" alt="OneVoice27 Zimbabwe" className="absolute inset-0 h-full w-full object-cover"/>
-<div className="absolute inset-0 bg-gradient-to-r from-[#123D2A]/95 via-[#123D2A]/80 to-transparent"/>
-<div className="relative mx-auto max-w-[1400px] px-6 py-28 text-white lg:py-36"><p className="font-black tracking-[.35em] text-[#087443]">FEATURED MISSION</p>
-<h2 className="serif mt-5 max-w-3xl text-5xl leading-tight lg:text-7xl">All Things New:<br/>Hope Starts Here</h2>
-<p className="mt-6 max-w-2xl text-xl leading-loose text-emerald-50">In September 2027, Adventists in every nation will proclaim Christ together with one voice. Bluff Hill joins Impact Zimbabwe 2027 across our territory.</p>
-<a href="/events" className="mt-9 inline-block rounded-full bg-[#087443] px-9 py-4 font-black text-[#123D2A] shadow-2xl hover:-translate-y-1">Join the Mission</a></div></section>
-
+<section className="bg-[#123D2A] text-white"><div className="mx-auto grid max-w-[1500px] lg:grid-cols-2">
+<img src="/onevoice27-zim.jpg" alt="OneVoice27 Mission for All" className="h-full min-h-[500px] w-full object-cover"/>
+<div className="px-6 py-24 lg:px-16"><p className="text-xs font-black tracking-[.4em] text-emerald-200">FEATURED MISSION</p>
+<h2 className="serif mt-6 text-5xl leading-tight text-white lg:text-6xl">All Things New: <em>Hope Starts Here</em></h2>
+<p className="mt-7 text-xl leading-loose text-emerald-50/90">In September 2027, 2,000 years after Jesus baptism, Adventists in every nation will proclaim Christ together with one voice. Bluff Hill joins Impact Zimbabwe 2027 with Bluff Hill preaching sites planned in our territory.</p>
+<a href="/events" className="mt-9 inline-block border-b-2 border-white pb-2 font-black">Join the Mission ?</a></div></div></section>
 <HomeExtra/>
-<section className="relative overflow-hidden bg-[#123D2A] text-white"><img src="/bible-study.jpg" alt="Bible study" className="absolute inset-0 h-full w-full object-cover opacity-25"/>
-<div className="relative mx-auto max-w-4xl px-6 py-24 text-center"><p className="font-black tracking-[.35em] text-emerald-200">WE ARE PRAYING FOR YOU</p>
-<h2 className="serif mt-5 text-5xl lg:text-6xl">There Is a Place for You Here</h2>
-<p className="mx-auto mt-6 max-w-2xl text-xl leading-loose text-emerald-50">Come as you are. Send a prayer request, plan a visit, or connect with a ministry today.</p>
-<div className="mt-9 flex flex-wrap justify-center gap-4"><a href="/prayer" className="rounded-full bg-white px-9 py-4 font-black text-[#123D2A]">Request Prayer</a><a href="/contact" className="rounded-full border-2 border-white px-9 py-4 font-black">Contact Bluff Hill</a></div></div></section>
+<section className="mx-auto max-w-4xl px-6 py-28 text-center"><p className="text-xs font-black tracking-[.4em] text-[#087443]">FAITH IN ACTION</p>
+<h2 className="serif mt-6 text-5xl text-[#123D2A] lg:text-6xl">Serving God. Serving People.</h2>
+<p className="serif mt-10 text-3xl italic leading-snug text-[#26332B]/80">?For where two or three gather in my name, there am I with them.?</p>
+<p className="mt-6 text-xs font-black tracking-[.4em] text-[#087443]">MATTHEW 18:20</p></section>
 </main>}
