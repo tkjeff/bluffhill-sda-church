@@ -1,5 +1,5 @@
 "use client";import {useEffect,useState} from "react";
-const slides=["/hero1.jpg","/choir.jpg","/hero4.jpg","/bible-study.jpg"];
+const slides=["/bluffhill/sanctuary.jpg","/bluffhill/preaching-2.jpg","/bluffhill/choir.jpg","/bluffhill/bible-study.jpg"];
 export default function Hero(){const [i,setI]=useState(0);const [cms,setCms]=useState<any>({});
 useEffect(()=>{fetch("/api/public").then(r=>r.json()).then(j=>setCms(j.content?.find((c:any)=>c.key==="home")?.value||{})).catch(()=>{})},[]);
 useEffect(()=>{const t=setInterval(()=>setI(v=>(v+1)%slides.length),5200);return ()=>clearInterval(t)},[]);
