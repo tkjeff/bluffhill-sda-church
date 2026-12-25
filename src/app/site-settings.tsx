@@ -12,5 +12,5 @@ export function FooterInfo(){const s=useSettings();return <>
 <b className="text-xl text-white">{cleanName(s.churchName)}</b></div>
 <p className="mt-4 leading-relaxed">{s.footerText||"A global church, a local family, sharing the everlasting gospel."}</p></div>
 <div><b className="text-white">Worship Service Times</b><p className="mt-3 whitespace-pre-line leading-loose">{s.serviceTimes||"Sabbath School: 9:00 AM\nDivine Worship: 11:00 AM\nPrayer Meeting: Wed 6:00 PM"}</p></div>
-<div><b className="text-white">Our Address</b><p className="mt-3 whitespace-pre-line leading-loose">{[s.address||"Bluff Hill, Harare, Zimbabwe",s.phone,s.email||"bluffhillsda@example.com"].filter(Boolean).join("\n")}</p>
+<div><b className="text-white">Our Address</b><p className="mt-3 whitespace-pre-line leading-loose">{[s.address||"25 Northolt Road, 25 Northolt Road, Bluff Hill, Harare",s.phone,s.email||"bluffhillsda@example.com"].filter(Boolean).join("\n")}</p>
 {s.whatsapp&&<a target="_blank" href={"https://wa.me/"+String(s.whatsapp).replace(/\D/g,"")} className="mt-4 inline-block rounded-full bg-[#087443] px-6 py-3 font-black text-[#123D2A]">WhatsApp Church</a>}</div></>}

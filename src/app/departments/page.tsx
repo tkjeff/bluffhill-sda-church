@@ -30,7 +30,7 @@ export default function Ministries(){return <main className="relative text-[#123
 
 <section className="mx-auto max-w-4xl px-6 py-20 text-center"><h2 className="text-5xl font-normal">Ministry for Every Age and Calling</h2>
 <p className="mt-6 text-lg leading-loose text-[#26332B]/70">The Seventh-day Adventist Church believes ministry is not only for pastors. Children, youth, women, men, families, students, professionals and retirees all have a place to serve. Our departments organise that service so the gospel reaches homes, schools, hospitals, campuses and whole communities.</p>
-<div className="mt-10 grid gap-5 sm:grid-cols-3">{[["2","Local Conferences: Bluff Hill, Harare"],["18+","Departments and Ministries"],["All Ages","From Adventurers to Senior Adults"]].map(s=><div key={s[1]} className="rounded-3xl bg-white/92 p-7 shadow-sm backdrop-blur"><b className="text-4xl text-[#087443]">{s[0]}</b><p className="mt-2 font-bold text-[#26332B]/70">{s[1]}</p></div>)}</div></section>
+<div className="mt-10 grid gap-5 sm:grid-cols-3">{[["2","Local Conferences: 25 Northolt Road, Bluff Hill, Harare"],["18+","Departments and Ministries"],["All Ages","From Adventurers to Senior Adults"]].map(s=><div key={s[1]} className="rounded-3xl bg-white/92 p-7 shadow-sm backdrop-blur"><b className="text-4xl text-[#087443]">{s[0]}</b><p className="mt-2 font-bold text-[#26332B]/70">{s[1]}</p></div>)}</div></section>
 
 {cats.map((c:any,ci:number)=><section key={c[0]} className={ci%2?"bg-[#F3F8F4]/85 py-16 backdrop-blur-sm":"py-16"}><div className="mx-auto max-w-[1300px] px-6">
 <p className="font-extrabold tracking-widest text-[#168653]">MINISTRY AREA {ci+1} OF 3</p><h2 className="mt-2 text-5xl font-normal">{c[0]}</h2><p className="mt-3 text-xl text-[#26332B]/70">{c[1]}</p>
