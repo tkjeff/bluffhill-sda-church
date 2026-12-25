@@ -7,7 +7,7 @@ const d=await r.json().catch(()=>({error:"Server error "+r.status}));
 if(d.ok){setM("Success, opening admin dashboard...");location.href="/admin"}else{setM(d.error||"Failed");setBusy(false)}}catch(e:any){setM("Network error: "+e.message);setBusy(false)}}
 const inp="w-full rounded-2xl border-2 border-emerald-50 bg-[#F3F8F4] p-4 text-lg text-[#123D2A] outline-none placeholder:text-[#26332B]/60 focus:border-[#168653] focus:bg-white";
 return <main className="relative z-50 grid min-h-[calc(100vh-80px)] lg:grid-cols-2">
-<section className="relative hidden overflow-hidden lg:block"><img src="/bluffhill/choir.jpg" alt="Bluff Hill mission" className="absolute inset-0 h-full w-full object-cover motion-img"/>
+<section className="relative hidden overflow-hidden lg:block"><img src="/onevoice27-zim.jpg" alt="Bluff Hill mission" className="absolute inset-0 h-full w-full object-cover motion-img"/>
 <div className="absolute inset-0 bg-gradient-to-t from-[#123D2A]/95 via-[#123D2A]/55 to-transparent"/>
 <div className="relative flex h-full flex-col justify-end p-12 text-white"><img src="/logo.webp" alt="Bluff Hill logo" className="mb-6 w-24 rounded-full bg-white p-2"/>
 <p className="font-extrabold tracking-[.3em] text-emerald-200">BLUFF HILL SDA CHURCH</p>

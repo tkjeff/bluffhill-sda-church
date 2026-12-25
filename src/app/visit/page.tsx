@@ -1,6 +1,6 @@
 "use client";
 import {useEffect,useState} from "react";
-const def={title:"Plan Your Visit",intro:"You are welcome exactly as you are. Come for Sabbath School, stay for worship, leave as family.",heroImage:"/bluffhill/sanctuary.jpg",sabbathSchool:"Saturdays 9:00 AM",divine:"Saturdays 11:00 AM",prayerMeeting:"Wednesdays 6:00 PM",address:"25 Northolt Road, 25 Northolt Road, Bluff Hill, Harare",mapQuery:"Bluff Hill Harare Zimbabwe"};
+const def={title:"Plan Your Visit",intro:"You are welcome exactly as you are. Come for Sabbath School, stay for worship, leave as family.",heroImage:"/hero1.jpg",sabbathSchool:"Saturdays 9:00 AM",divine:"Saturdays 11:00 AM",prayerMeeting:"Wednesdays 6:00 PM",address:"25 Northolt Road, 25 Northolt Road, Bluff Hill, Harare",mapQuery:"Bluff Hill Harare Zimbabwe"};
 export default function Visit(){const [v,setV]=useState<any>(def);
 useEffect(()=>{fetch("/api/public").then(r=>r.json()).then(j=>{const c=j.content?.find((x:any)=>x.key==="visit")?.value;if(c)setV({...def,...c})}).catch(()=>{})},[]);
 const cards=[["Sabbath School",v.sabbathSchool,"Bible study classes for children, youth and adults. Come early, find a class, meet friends."],["Divine Worship",v.divine,"Singing, prayer, Scripture reading, childrens story and sermon. About 90 minutes."],["Prayer Meeting",v.prayerMeeting,"Midweek prayer, testimony and Bible encouragement for the whole family."]];
