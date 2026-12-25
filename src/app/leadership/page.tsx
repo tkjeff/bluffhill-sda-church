@@ -1,27 +1,27 @@
 "use client";
 import {useEffect,useState} from "react";
 const L=(name:string,role:string,desc:string,image:string,level:string)=>({name,role,desc,image,level});
-const def={title:"Church Leadership",intro:"Christ is Head of the church. Pastor, elders, officers and department leaders serve together in order, accountability and mission.",heroImage:"/preaching.jpg",leaders:[
+const def={title:"Church Leadership",intro:"Christ is Head of the church. Pastor, elders, officers and department leaders serve together in order, accountability and mission.",heroImage:"/bluffhill/preaching-2.jpg",leaders:[
 L("","Church Pastor","Spiritual oversight, preaching, pastoral care, baptism, mission direction.","/sermon-pastor.jpg","pastor"),
-L("","Head Elder","Supports pastor, worship leadership, member shepherding.","/preaching.jpg","top"),
-L("","Church Elders","Prayer, visitation, Sabbath worship, spiritual nurture.","/praying.jpg","top"),
+L("","Head Elder","Supports pastor, worship leadership, member shepherding.","/bluffhill/preaching-2.jpg","top"),
+L("","Church Elders","Prayer, visitation, Sabbath worship, spiritual nurture.","/bluffhill/sanctuary.jpg","top"),
 L("","Church Board","Planning, decisions, finance oversight, mission coordination.","/church.jpg","top"),
-L("","Church Clerk","Membership, records, announcements, board minutes.","/bible-study.jpg","officer"),
+L("","Church Clerk","Membership, records, announcements, board minutes.","/bluffhill/bible-study.jpg","officer"),
 L("","Treasurer","Tithe, offerings, budget, financial reporting.","/hero.jpg","officer"),
-L("","Head Deacon","Church property, ushering, welfare, ordinances support.","/event-pathfinder.jpg","officer"),
-L("","Head Deaconess","Communion preparation, hospitality, member care.","/choir.jpg","officer"),
-L("","Sabbath School Superintendent","Classes, lesson study, mission offering.","/bible-study.jpg","department"),
+L("","Head Deacon","Church property, ushering, welfare, ordinances support.","/bluffhill/choir.jpg","officer"),
+L("","Head Deaconess","Communion preparation, hospitality, member care.","/bluffhill/choir.jpg","officer"),
+L("","Sabbath School Superintendent","Classes, lesson study, mission offering.","/bluffhill/bible-study.jpg","department"),
 L("","Personal Ministries","Evangelism, Bible studies, outreach.","/impact-zim.jpg","department"),
-L("","Youth Leader","Pathfinders, Master Guides, Adventurers.","/event-pathfinder.jpg","department"),
+L("","Youth Leader","Pathfinders, Master Guides, Adventurers.","/bluffhill/choir.jpg","department"),
 L("","Childrens Ministries","Children Sabbath School and VBS.","/sermon-youth.jpg","department"),
-L("","Womens Ministries","Women prayer, family, health, mission.","/choir.jpg","department"),
-L("","Mens Ministries","Men fellowship, leadership, service.","/preaching.jpg","department"),
-L("","Family Ministries","Marriage, parenting, family worship.","/praying.jpg","department"),
+L("","Womens Ministries","Women prayer, family, health, mission.","/bluffhill/choir.jpg","department"),
+L("","Mens Ministries","Men fellowship, leadership, service.","/bluffhill/preaching-2.jpg","department"),
+L("","Family Ministries","Marriage, parenting, family worship.","/bluffhill/sanctuary.jpg","department"),
 L("","Health Ministries","Health talks, screening, wholistic living.","/church.jpg","department"),
 L("","Music Ministry","Choir, praise team, special music.","/sermon-choir.jpg","department"),
 L("","Communication","Announcements, media, website, social pages.","/sermon-worship.jpg","department"),
 L("","Community Services","Welfare, Dorcas, disaster response.","/hero.jpg","department"),
-L("","Stewardship","Tithe education, giving, faithfulness.","/praying.jpg","department")]};
+L("","Stewardship","Tithe education, giving, faithfulness.","/bluffhill/sanctuary.jpg","department")]};
 function Card({x,main=false}:any){return <article className={"mx-auto w-full max-w-sm overflow-hidden rounded-3xl text-center shadow-sm ring-1 "+(main?"bg-[#123D2A] text-white ring-rose-900":"bg-white ring-emerald-50")}>
 <img src={x.image||"/church.jpg"} alt={x.role} className="h-44 w-full object-cover"/><div className="p-6">
 <p className={"text-xs font-black tracking-[.25em] "+(main?"text-emerald-200":"text-[#168653]")}>{x.role.toUpperCase()}</p>
