@@ -139,7 +139,7 @@ aside{padding-top:120px!important}
 /* glass whole page */
 body{background:url("/hero.jpg") center/cover fixed no-repeat}
 header{background:rgba(11,46,31,.68)!important;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
-main section{backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25)}
-main section[class*="bg-white"],main section[class*="bg-[#f"]{background-color:rgba(255,255,255,.80)!important}
-main [class*="bg-white"]{background-color:rgba(255,255,255,.78)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+section,article{backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25)}
+section[class*="bg-white"],section[class*="bg-[#f"],article[class*="bg-white"]{background-color:rgba(255,255,255,.80)!important}
+section [class*="bg-white"],article [class*="bg-white"]{background-color:rgba(255,255,255,.78)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 footer{background:rgba(11,46,31,.78)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
