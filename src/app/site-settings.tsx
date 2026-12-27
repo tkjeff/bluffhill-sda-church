@@ -6,8 +6,8 @@ const cleanColor=(v:any,d:string)=>{const h=String(v||"");const m=h.match(/^#([0
 const cleanName=(v:any)=>{const t=String(v||"").replace(/\?entity-.*?\?canonical_name=.*?\?/g,"Seventh-day Adventist Church").replace(/[?]/g,"").trim();return t||"Seventh-day Adventist Church"};
 export function HeaderBrand(){const s=useSettings();return <a href="/" className="flex items-center gap-3">
 <img src={s.logo||"/logo.webp"} alt="Church logo" className="h-16 w-16 object-contain drop-shadow-[0_4px_14px_rgba(0,0,0,.45)]"/>
-<span className="leading-tight"><b className="block text-xl tracking-[.18em] text-white drop-shadow">{cleanName(s.churchName)}</b>
-<small className="text-[11px] font-black uppercase tracking-[.35em] text-[#d8b45a]">{s.tagline||"Bluff Hill SDA Church"}</small></span></a>}
+<span className="leading-tight"><b className="block text-xl tracking-[.18em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,.6)]">BLUFF HILL</b>
+<small className="text-[11px] font-black uppercase tracking-[.35em] text-[#e3c37a] drop-shadow-[0_2px_8px_rgba(0,0,0,.6)]">SDA CHURCH</small></span></a>}
 export function FooterInfo(){const s=useSettings();return <>
 <div><div className="flex items-center gap-3"><img src={s.logo||"/logo.webp"} alt="" style={{width:Number(s.logoSize||56),height:Number(s.logoSize||56)}} className="object-contain"/>
 <b className="text-xl text-white">{cleanName(s.churchName)}</b></div>
