@@ -25,7 +25,7 @@ return <main className="admin-shell min-h-screen w-full max-w-full overflow-x-hi
 <p className="text-xs font-black tracking-[.25em] text-amber-300">BLUFF HILL SDA</p>
 <h1 className="mt-2 text-3xl font-black leading-tight">Church Control Centre</h1>
 <p className="mt-2 text-sm text-amber-100">Role: <b>{d.me?.displayRole||d.me?.role}</b></p>
-<nav className="mt-6 grid gap-2">{tabs.filter(t=>d.me?.role==="admin"||!["Settings","Bot","Location Setting"].includes(t)).map(t=><button key={t} onClick={()=>{setTab(t);setMenuOpen(false)}} className={"whitespace-nowrap rounded-xl px-4 py-3 text-left font-bold "+(tab===t?"bg-white text-[#123D2A]":"bg-white/10 text-white hover:bg-white/20")}>{t}</button>)}</nav>
+<nav className="mt-6 grid gap-2">{tabs.filter(t=>d.me?.role==="master"||!["Settings","Bot","Location Setting"].includes(t)).map(t=><button key={t} onClick={()=>{setTab(t);setMenuOpen(false)}} className={"whitespace-nowrap rounded-xl px-4 py-3 text-left font-bold "+(tab===t?"bg-white text-[#123D2A]":"bg-white/10 text-white hover:bg-white/20")}>{t}</button>)}</nav>
 <a href="/" className="mt-6 block w-full rounded-xl border-2 border-white/50 px-4 py-3 text-center font-black text-white transition hover:bg-white hover:text-[#123D2A]">Home / View Website</a>
 <button onClick={async()=>{await save({type:"logout"},"Logged out");location.href="/login"}} className="mt-6 w-full rounded-xl bg-red-600 px-4 py-3 font-black text-white">Logout</button>
 </aside>
@@ -56,7 +56,7 @@ return <main className="admin-shell min-h-screen w-full max-w-full overflow-x-hi
 <button onClick={()=>save({type:"draft-content",key:"home",value:home},"Draft saved. Not live yet.")} className="rounded-full bg-slate-800 px-6 py-3 font-black text-white">Save Draft</button>
 <button onClick={()=>save({type:"publish-content",key:"home"},"Published live on website.")} className="rounded-full bg-[#087443] px-6 py-3 font-black text-white">Publish Live</button>
 <button onClick={()=>save({type:"discard-draft",key:"home"},"Draft discarded.")} className="rounded-full bg-red-100 px-6 py-3 font-black text-red-700">Discard Draft</button></div>
-<p className="text-sm text-slate-500">Editors edit content. Admin controls design, bot and settings.</p></div>
+<p className="text-sm text-slate-500">Admins edit content. Master controls design, bot, location and users.</p></div>
 <div className="order-1 w-full"><p className="mb-2 font-black text-[#123D2A]">Draft Preview</p><div className="overflow-hidden rounded-3xl bg-[#123D2A] text-white shadow">
 {home.heroImage?<img src={home.heroImage} alt="" className="h-72 w-full object-cover"/>:<div className="flex h-72 items-center justify-center bg-amber-800 font-bold">Hero picture preview</div>}
 <div className="p-7"><h3 className="text-4xl font-black">{home.heroTitle||"Bluff Hill SDA Church"}</h3><p className="mt-3 text-amber-100">{home.heroSubtitle||"Welcome home."}</p>
