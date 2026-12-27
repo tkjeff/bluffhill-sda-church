@@ -4,10 +4,11 @@ export function useSettings(){const [s,setS]=useState<any>({});
 useEffect(()=>{fetch("/api/public").then(r=>r.json()).then(j=>setS(j.content?.find((x:any)=>x.key==="settings")?.value||{})).catch(()=>{})},[]);return s}
 const cleanColor=(v:any,d:string)=>{const h=String(v||"");const m=h.match(/^#([0-9a-f]{6})$/i);if(!m)return d;const n=parseInt(m[1],16),r=n>>16&255,g=n>>8&255,b=n&255;return(g>r+25&&g>b+25)?d:h};
 const cleanName=(v:any)=>{const t=String(v||"").replace(/\?entity-.*?\?canonical_name=.*?\?/g,"Seventh-day Adventist Church").replace(/[?]/g,"").trim();return t||"Seventh-day Adventist Church"};
-export function HeaderBrand(){const s=useSettings();return <a href="/" className="flex items-center gap-3">
-<img src={s.logo||"/logo.webp"} alt="Church logo" className="h-16 w-16 object-contain drop-shadow-[0_4px_14px_rgba(0,0,0,.45)]"/>
-<span className="leading-tight"><b style={{color:"#ffffff"}} className="block text-xl tracking-[.18em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,.6)]">BLUFF HILL</b>
-<small style={{color:"#e3c37a"}} className="text-[11px] font-black uppercase tracking-[.35em] text-[#e3c37a] drop-shadow-[0_2px_8px_rgba(0,0,0,.6)]">SDA CHURCH</small></span></a>}
+export function HeaderBrand(){const s=useSettings();return <a href="/" className="flex items-center gap-3.5">
+<span className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-full bg-white shadow-[0_6px_20px_rgba(0,0,0,.4)] ring-2 ring-[#d8b45a]"><img src={s.logo||"/logo.webp"} alt="Church logo" className="h-full w-full scale-[1.6] object-cover object-[50%_16%]"/></span>
+<span className="leading-none"><b style={{color:"#ffffff"}} className="serif block text-[27px] font-semibold tracking-[.03em]">Bluff Hill</b>
+<span className="my-1.5 block h-px w-full bg-gradient-to-r from-[#d8b45a] via-[#e3c37a]/70 to-transparent"/>
+<small style={{color:"#e3c37a"}} className="block text-[9.5px] font-black uppercase tracking-[.24em]">Seventh-day Adventist Church</small></span></a>}
 export function FooterInfo(){const s=useSettings();return <>
 <div><div className="flex items-center gap-3"><img src={s.logo||"/logo.webp"} alt="" style={{width:Number(s.logoSize||56),height:Number(s.logoSize||56)}} className="object-contain"/>
 <b className="text-xl text-white">{cleanName(s.churchName)}</b></div>
