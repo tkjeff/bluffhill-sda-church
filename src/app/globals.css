@@ -119,3 +119,15 @@ main section:first-child img{border-radius:0!important}
 
 body{padding-top:96px}
 @media(max-width:640px){body{padding-top:150px}}
+
+/* compact mobile header */
+@media(max-width:640px){
+ body{padding-top:136px!important}
+ header>div{padding:10px 14px!important;gap:8px!important}
+ header img{height:42px!important;width:auto!important}
+ header b{font-size:17px!important}
+ header small{font-size:9px!important}
+ header nav{gap:6px!important}
+ header nav a,header nav button{padding:8px 15px!important;font-size:11px!important;white-space:nowrap!important}
+ header nav svg{height:15px!important;width:15px!important;margin-right:4px!important}
+}
