@@ -7,7 +7,7 @@ return <section data-loc="hero" className="relative isolate flex min-h-[100svh] 
 <div className="absolute inset-x-0 bottom-0 -z-10 h-64 bg-gradient-to-t from-[#04170f]/85 to-transparent"/>
 <div className="mx-auto flex w-full max-w-[1600px] flex-1 flex-col px-6 pt-32 lg:px-14 lg:pt-36">
 <p className="text-[11px] font-bold tracking-[.45em] text-[#e3c37a] sm:text-xs">- SEVENTH-DAY ADVENTIST -</p>
-<h1 className="serif mt-5 text-[17vw] italic leading-[.92] drop-shadow-[0_6px_24px_rgba(0,0,0,.35)] sm:text-8xl lg:text-[9.5rem]">Bluff Hill<br/>SDA Church</h1>
+<h1 style={{color:"#ffffff",WebkitTextFillColor:"#ffffff",textShadow:"0 8px 40px rgba(0,0,0,.65)"}} className="serif text-white mt-5 text-[17vw] italic leading-[.92] drop-shadow-[0_6px_24px_rgba(0,0,0,.35)] sm:text-8xl lg:text-[9.5rem]">Bluff Hill<br/>SDA Church</h1>
 <div className="mt-3 flex items-center gap-2 text-[#d8b45a]"><span className="h-px w-36 bg-gradient-to-r from-transparent to-[#d8b45a]"/><span className="serif text-2xl italic">~</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-6 w-6"><path d="M11 20A7 7 0 019.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10zM2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div>
 <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/95 drop-shadow">Rooted in faith. Growing in grace. A place to belong, believe, and become - right here on Bluff Hill.</p>
 <div className="mt-8 flex flex-wrap gap-4">
