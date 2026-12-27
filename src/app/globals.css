@@ -106,3 +106,15 @@ header{backdrop-filter:blur(14px);border-bottom:1px solid #E8F0E9}
 footer a{opacity:.88}footer a:hover{opacity:1;transform:translateX(3px)}
 input,textarea,select{outline:none}input:focus,textarea:focus,select:focus{border-color:#087443!important;box-shadow:0 0 0 4px #E8F0E9}
 @media(max-width:640px){h1{line-height:1.02!important}}
+
+/* BLUFF-PERFECT full bleed */
+main section:first-child{margin:0!important;border-radius:0!important;box-shadow:none!important;width:100%!important;max-width:none!important}
+main section:first-child img{border-radius:0!important}
+/* ADMIN-MOBILE-FIT */
+.admin-shell,.admin-shell section{overflow-x:hidden!important;max-width:100vw}
+.admin-shell *{box-sizing:border-box;min-width:0}
+.admin-shell input,.admin-shell textarea,.admin-shell select{width:100%!important;max-width:100%!important;font-size:16px}
+.admin-shell label{display:block;width:100%;max-width:100%}
+.admin-shell img,.admin-shell iframe,.admin-shell video{max-width:100%!important}
+.admin-shell table{display:block;width:100%;overflow-x:auto}
+@media (max-width:1023px){.admin-shell section{padding:16px!important}.admin-shell h2{font-size:30px!important;line-height:1.15;word-break:break-word}.admin-shell .grid{grid-template-columns:minmax(0,1fr)!important}.admin-shell button{max-width:100%;white-space:normal!important;word-break:break-word}.admin-shell [class*="rounded-3xl"]{padding:16px!important;border-radius:20px!important}}

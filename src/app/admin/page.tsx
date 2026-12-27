@@ -5,7 +5,7 @@ import MediaUpload from "./upload";
 const tabs=["Overview","Preview Website","Homepage","Events","News","Sermons","Ministries","Prayer Inbox","Messages","Users","Bot","Media","Pages","Visit & Leadership","Settings"];
 const pages=[["Home","/"],["About","/about"],["Beliefs","/beliefs"],["Ministries","/departments"],["Sermons","/resources"],["Events","/events"],["News","/blog"],["Contact","/contact"]];
 export default function Admin(){
-const [d,setD]=useState<any>(null);const [tab,setTab]=useState("Overview");const [msg,setMsg]=useState("");
+const [d,setD]=useState<any>(null);const [tab,setTab]=useState("Overview");const [menuOpen,setMenuOpen]=useState(false);const [msg,setMsg]=useState("");
 const [path,setPath]=useState("/");const [device,setDevice]=useState("desktop");const [home,setHome]=useState<any>({});
 async function load(){const r=await fetch("/api/admin");if(r.status===401){location.href="/login";return}const j=await r.json();setD(j);
 const draft=j.content?.find((c:any)=>c.key==="home_draft")?.value;const live=j.content?.find((c:any)=>c.key==="home")?.value;setHome(draft||live||{})}
@@ -15,12 +15,12 @@ if(!d)return <main className="min-h-screen bg-[#F3F8F4] p-10 text-[#123D2A]"><h1
 const drafts=(d.events||[]).filter((x:any)=>x.status==="draft").length+(d.posts||[]).filter((x:any)=>x.status==="draft").length+(d.content||[]).some((c:any)=>c.key.endsWith("_draft"))?1:0;
 const stats=[["Events",(d.events||[]).length],["News Stories",(d.posts||[]).length],["Prayer Requests",(d.prayers||[]).length],["Users",(d.users||[]).length],["Drafts Waiting",drafts],["Sermons",(d.sermons||[]).length]];
 const field=(k:string,label:string,area=false)=><label className="block"><span className="text-sm font-black text-[#123D2A]">{label}</span>{area?<textarea rows={4} value={home[k]||""} onChange={e=>setHome({...home,[k]:e.target.value})} className="mt-1 w-full rounded-xl border border-emerald-100 bg-white p-3 text-slate-800"/>:<input value={home[k]||""} onChange={e=>setHome({...home,[k]:e.target.value})} className="mt-1 w-full rounded-xl border border-emerald-100 bg-white p-3 text-slate-800"/>}</label>;
-return <main className="min-h-screen bg-[#F3F8F4] text-slate-800 lg:flex">
-<aside className="bg-gradient-to-b from-[#123D2A] via-[#123D2A] to-[#087443] p-5 text-white lg:min-h-screen lg:w-72 lg:shrink-0">
+return <main className="admin-shell min-h-screen w-full max-w-full overflow-x-hidden bg-[#F3F8F4] text-slate-800 lg:flex">
+<div className="sticky top-0 z-[80] flex items-center gap-3 bg-[#123D2A] p-4 text-white lg:hidden"><button onClick={()=>setMenuOpen(true)} className="rounded-xl bg-[#c9a45c] px-4 py-3 font-black text-[#061633]">Options</button><b className="truncate text-lg">{tab}</b></div><div onClick={()=>setMenuOpen(false)} className={"fixed inset-0 z-[84] bg-black/60 transition-opacity duration-300 lg:hidden "+(menuOpen?"opacity-100":"pointer-events-none opacity-0")}/><aside className={"fixed left-0 top-0 z-[85] h-[100dvh] w-[86vw] max-w-[340px] overflow-y-auto bg-[#123D2A] p-5 text-white shadow-2xl transition-transform duration-300 lg:static lg:h-auto lg:min-h-screen lg:w-72 lg:shrink-0 lg:translate-x-0 "+(menuOpen?"translate-x-0":"-translate-x-full")}><button onClick={()=>setMenuOpen(false)} className="mb-4 ml-auto flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-xl font-black lg:hidden">X</button>
 <p className="text-xs font-black tracking-[.25em] text-emerald-200">BLUFF HILL SDA</p>
 <h1 className="mt-2 text-3xl font-black leading-tight">Church Control Centre</h1>
 <p className="mt-2 text-sm text-emerald-50">Role: <b className="capitalize">{d.me?.role}</b></p>
-<nav className="mt-6 flex gap-2 overflow-x-auto lg:grid">{tabs.map(t=><button key={t} onClick={()=>setTab(t)} className={"whitespace-nowrap rounded-xl px-4 py-3 text-left font-bold "+(tab===t?"bg-white text-[#123D2A]":"bg-white/10 text-white hover:bg-white/20")}>{t}</button>)}</nav>
+<nav className="mt-6 grid gap-2">{tabs.map(t=><button key={t} onClick={()=>{setTab(t);setMenuOpen(false)}} className={"whitespace-nowrap rounded-xl px-4 py-3 text-left font-bold "+(tab===t?"bg-white text-[#123D2A]":"bg-white/10 text-white hover:bg-white/20")}>{t}</button>)}</nav>
 <button onClick={async()=>{await save({type:"logout"},"Logged out");location.href="/login"}} className="mt-6 w-full rounded-xl bg-red-600 px-4 py-3 font-black text-white">Logout</button>
 </aside>
 <section className="min-w-0 flex-1 p-5 md:p-8">
@@ -29,7 +29,7 @@ return <main className="min-h-screen bg-[#F3F8F4] text-slate-800 lg:flex">
 {msg&&<p className="mt-4 rounded-xl bg-emerald-50 p-4 font-bold text-[#123D2A]">{msg}</p>}
 
 {tab==="Overview"&&<><div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{stats.map(([a,b]:any)=><button key={a} onClick={()=>setTab(a==="News Stories"?"News":a==="Prayer Requests"?"Prayer Inbox":a==="Drafts Waiting"?"Homepage":a)} className="rounded-3xl bg-white p-6 text-left shadow-sm ring-1 ring-emerald-50"><p className="text-5xl font-black text-[#087443]">{b}</p><p className="mt-1 font-bold text-[#26332B]/70">{a}</p></button>)}</div>
-<div className="mt-6 grid gap-4 lg:grid-cols-2"><div className="rounded-3xl bg-white p-6 shadow-sm"><h3 className="text-2xl font-black text-[#123D2A]">Quick Actions</h3><div className="mt-4 flex flex-wrap gap-2">{["Homepage","Events","News","Preview Website"].map(t=><button key={t} onClick={()=>setTab(t)} className="rounded-full bg-[#087443] px-5 py-3 font-black text-white">{t}</button>)}</div></div>
+<div className="mt-6 grid gap-4 lg:grid-cols-2"><div className="rounded-3xl bg-white p-6 shadow-sm"><h3 className="text-2xl font-black text-[#123D2A]">Quick Actions</h3><div className="mt-4 flex flex-wrap gap-2">{["Homepage","Events","News","Preview Website"].map(t=><button key={t} onClick={()=>{setTab(t);setMenuOpen(false)}} className="rounded-full bg-[#087443] px-5 py-3 font-black text-white">{t}</button>)}</div></div>
 <div className="rounded-3xl bg-white p-6 shadow-sm"><h3 className="text-2xl font-black text-[#123D2A]">Recent Activity</h3>{(d.activity||[]).length?(d.activity||[]).slice(0,6).map((a:any)=><p key={a.id} className="mt-3 border-b border-slate-100 pb-2"><b>{a.action}</b> {a.detail}<span className="block text-xs text-[#26332B]/60">{new Date(a.created_at).toLocaleString()}</span></p>):<p className="mt-3 text-[#26332B]/70">No activity yet. Save a draft to start.</p>}</div></div></>}
 
 {tab==="Preview Website"&&<div className="mt-6 rounded-3xl bg-white p-4 shadow-sm">
