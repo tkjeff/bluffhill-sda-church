@@ -1,6 +1,6 @@
 "use client";
 import {useState} from "react";
-import MediaUpload from "./upload";
+import MediaUpload from "./upload";import AllBlocks from "./all-blocks";
 export default function Extras({d,tab,save}:any){
 const get=(k:string)=>d.content?.find((c:any)=>c.key===k+"_draft")?.value||d.content?.find((c:any)=>c.key===k)?.value||{};
 const [q,setQ]=useState("");const [filter,setFilter]=useState("all");
@@ -11,6 +11,7 @@ const draftButtons=(key:string,value:any)=><div className="flex flex-wrap gap-2 
 <button onClick={()=>save({type:"publish-content",key},"Published live.")} className="rounded-full bg-[#087443] px-6 py-3 font-black text-white">Publish Live</button>
 <button onClick={()=>save({type:"discard-draft",key},"Draft discarded.")} className="rounded-full bg-red-100 px-6 py-3 font-black text-red-700">Discard</button></div>;
 
+if(tab==="All Page Blocks")return <AllBlocks/>;
 if(tab==="Prayer Inbox"){const list=(d.prayers||[]).filter((x:any)=>(filter==="all"||(x.status||"new")===filter)&&JSON.stringify(x).toLowerCase().includes(q.toLowerCase()));
 return <div className="mt-6 rounded-3xl bg-white p-6 shadow-sm">
 <div className="flex flex-wrap gap-2"><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search name, phone, request..." className="min-w-64 flex-1 rounded-xl border border-emerald-100 p-3"/>

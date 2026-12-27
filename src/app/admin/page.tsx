@@ -1,8 +1,8 @@
-"use client";
+"use client";import SaveFeedback from "./save-feedback";
 import {useEffect,useState} from "react";
 import Managers from "./managers";
 import MediaUpload from "./upload";
-const tabs=["Overview","Preview Website","Homepage","Events","News","Sermons","Ministries","Prayer Inbox","Messages","Users","Bot","Media","Pages","Visit & Leadership","Settings"];
+const tabs=["Overview","Preview Website","Homepage","Events","News","Sermons","Ministries","Prayer Inbox","Messages","Users","Bot","Media","Pages","All Page Blocks","Visit & Leadership","Settings"];
 const pages=[["Home","/"],["About","/about"],["Beliefs","/beliefs"],["Ministries","/departments"],["Sermons","/resources"],["Events","/events"],["News","/blog"],["Contact","/contact"]];
 export default function Admin(){
 const [d,setD]=useState<any>(null);const [tab,setTab]=useState("Overview");const [menuOpen,setMenuOpen]=useState(false);const [msg,setMsg]=useState("");
@@ -57,4 +57,4 @@ return <main className="admin-shell min-h-screen w-full max-w-full overflow-x-hi
 <div className="mt-4 rounded-3xl bg-white p-5 shadow-sm"><h3 className="font-black text-[#123D2A]">Version History</h3>{(d.revisions||[]).filter((r:any)=>r.key==="home").slice(0,5).map((r:any)=><p key={r.id} className="mt-2 flex justify-between gap-3 text-sm"><span>{new Date(r.created_at).toLocaleString()}</span><button onClick={()=>save({type:"rollback",key:"home",id:r.id},"Rolled back live homepage.")} className="font-black text-[#087443]">Rollback</button></p>)||<p>No versions yet.</p>}</div></div></div>}
 
 {!["Overview","Preview Website","Homepage"].includes(tab)&&<Managers d={d} tab={tab} save={save}/>}
-</section></main>}
+</section><SaveFeedback/></main>}
