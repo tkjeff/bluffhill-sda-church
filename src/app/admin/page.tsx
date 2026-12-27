@@ -26,8 +26,10 @@ return <main className="admin-shell min-h-screen w-full max-w-full overflow-x-hi
 <h1 className="mt-2 text-3xl font-black leading-tight">Church Control Centre</h1>
 <p className="mt-2 text-sm text-amber-100">Role: <b>{d.me?.displayRole||d.me?.role}</b></p>
 <nav className="mt-6 grid gap-2">{tabs.filter(t=>d.me?.role==="admin"||!["Settings","Bot","Location Setting"].includes(t)).map(t=><button key={t} onClick={()=>{setTab(t);setMenuOpen(false)}} className={"whitespace-nowrap rounded-xl px-4 py-3 text-left font-bold "+(tab===t?"bg-white text-[#123D2A]":"bg-white/10 text-white hover:bg-white/20")}>{t}</button>)}</nav>
+<a href="/" className="mt-6 block w-full rounded-xl border-2 border-white/50 px-4 py-3 text-center font-black text-white transition hover:bg-white hover:text-[#123D2A]">Home / View Website</a>
 <button onClick={async()=>{await save({type:"logout"},"Logged out");location.href="/login"}} className="mt-6 w-full rounded-xl bg-red-600 px-4 py-3 font-black text-white">Logout</button>
 </aside>
+<a href="/" className="fixed right-4 top-4 z-[95] rounded-full bg-[#123D2A] px-5 py-2.5 font-black text-white shadow-xl ring-2 ring-white lg:hidden">Home</a>
 <section className="min-w-0 w-full max-w-full flex-1 overflow-x-hidden p-4 md:p-8">
 <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-4xl font-black text-[#123D2A]">{tab}</h2><p className="text-slate-600">Draft first. Preview. Then publish live.</p></div>
 {drafts>0&&<span className="rounded-full bg-amber-100 px-4 py-2 font-black text-amber-800">{drafts} draft waiting</span>}</div>
