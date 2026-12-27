@@ -5,25 +5,20 @@ useEffect(()=>{fetch("/api/public").then(r=>r.json()).then(j=>setCms(j.content?.
 useEffect(()=>{const t=setInterval(()=>setI(v=>(v+1)%slides.length),5200);return ()=>clearInterval(t)},[]);
 return <section data-loc="hero" className="relative isolate flex min-h-[100svh] w-full max-w-none flex-col overflow-hidden bg-[#0b2e1f] text-white">
 {cms.heroVideo?<video src={cms.heroVideo} autoPlay muted loop playsInline className="absolute inset-0 -z-20 h-full w-full object-cover"/>:<img src={cms.heroImage||"/hero.jpg"} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover"/>}
-<div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#062417]/95 via-[#0b3d28]/75 to-[#0b3d28]/20"/>
-<div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#04170f]/90 via-transparent to-black/20"/>
-<div className="pointer-events-none absolute right-[4%] top-[15%] hidden lg:block">
-<div className="relative h-[420px] w-[420px] overflow-hidden rounded-full shadow-[0_40px_90px_rgba(0,0,0,.45)] ring-1 ring-white/50"><img src={slides[i]} alt="" className="h-full w-full object-cover transition-opacity duration-700"/><div className="absolute inset-0 rounded-full shadow-[inset_0_0_60px_rgba(255,255,255,.35)]"/><div className="absolute left-[18%] top-[10%] h-24 w-40 rotate-[-25deg] rounded-full bg-white/35 blur-xl"/></div>
-<div className="absolute -left-28 bottom-2 h-52 w-52 overflow-hidden rounded-full shadow-2xl ring-1 ring-white/50"><img src="/church.jpg" alt="" className="h-full w-full object-cover"/><div className="absolute left-[20%] top-[12%] h-10 w-20 rotate-[-25deg] rounded-full bg-white/40 blur-lg"/></div>
-<div className="absolute -right-4 -top-10 h-36 w-36 overflow-hidden rounded-full shadow-2xl ring-1 ring-white/50"><img src="/praying.jpg" alt="" className="h-full w-full object-cover"/><div className="absolute left-[20%] top-[12%] h-8 w-16 rotate-[-25deg] rounded-full bg-white/40 blur-lg"/></div>
-<div className="absolute bottom-24 right-2 h-24 w-24 overflow-hidden rounded-full shadow-xl ring-1 ring-white/50"><img src="/bible-study.jpg" alt="" className="h-full w-full object-cover"/></div>
+<div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#041f13]/85 via-[#0b3d28]/45 to-transparent"/>
+<div className="absolute inset-x-0 bottom-0 -z-10 h-64 bg-gradient-to-t from-[#04170f]/85 to-transparent"/>
+<div className="mx-auto flex w-full max-w-[1600px] flex-1 flex-col px-6 pt-32 lg:px-14 lg:pt-36">
+<p className="text-[11px] font-bold tracking-[.45em] text-[#e3c37a] sm:text-xs">- SEVENTH-DAY ADVENTIST -</p>
+<h1 className="serif mt-5 text-[17vw] italic leading-[.92] drop-shadow-[0_6px_24px_rgba(0,0,0,.35)] sm:text-8xl lg:text-[9.5rem]">Bluff Hill<br/>SDA Church</h1>
+<div className="mt-3 flex items-center gap-2 text-[#d8b45a]"><span className="h-px w-36 bg-gradient-to-r from-transparent to-[#d8b45a]"/><span className="serif text-2xl italic">~</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-6 w-6"><path d="M11 20A7 7 0 019.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10zM2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div>
+<p className="mt-5 max-w-xl text-lg leading-relaxed text-white/95 drop-shadow">Rooted in faith. Growing in grace. A place to belong, believe, and become - right here on Bluff Hill.</p>
+<div className="mt-8 flex flex-wrap gap-4">
+<a href="/visit" className="flex items-center gap-8 rounded-full bg-gradient-to-r from-[#0a6b3c] to-[#12a35c] py-4 pl-8 pr-6 font-bold shadow-2xl transition hover:brightness-110">Plan Your Visit <span className="text-xl">-&gt;</span></a>
+<a href="/resources" className="flex items-center gap-4 rounded-full border border-white/50 bg-white/10 py-3 pl-4 pr-8 font-bold backdrop-blur-md transition hover:bg-white/20"><span className="grid h-10 w-10 place-items-center rounded-full border border-white/70 text-sm"><svg viewBox="0 0 24 24" fill="currentColor" className="ml-0.5 h-4 w-4"><path d="M8 5v14l11-7z"/></svg></span>Watch Sermons</a>
 </div>
-<div className="mx-auto flex w-full max-w-[1500px] flex-1 flex-col justify-center px-6 pb-10 pt-32 lg:px-16">
-<p className="text-xs font-black tracking-[.45em] text-[#d8b45a]">- ?entity-SEVENTH-DAY ADVENTIST?canonical_name=SEVENTH-DAY ADVENTIST? -</p>
-<h1 className="serif mt-6 max-w-3xl text-6xl italic leading-[.95] sm:text-7xl lg:text-8xl">{cms.heroTitle||"Bluff Hill SDA Church"}</h1>
-<p className="mt-7 max-w-xl text-lg leading-relaxed text-emerald-50/90">{cms.heroSubtitle||"Rooted in faith. Growing in grace. A welcoming community in Bluff Hill, Harare."}</p>
-<div className="mt-9 flex flex-wrap gap-4">
-<a href="/visit" className="rounded-full bg-[#0e7a45] px-8 py-4 font-black shadow-xl transition hover:bg-[#109653]">Plan Your Visit</a>
-<a href="/resources" className="rounded-full border border-white/40 bg-white/10 px-8 py-4 font-black backdrop-blur transition hover:bg-white/20">Watch Sermons</a>
-</div>
-<blockquote className="mt-12 max-w-md border-l-2 border-[#d8b45a] pl-5 italic text-emerald-50/85">Your word is a lamp for my feet, a light on my path.<span className="mt-2 block text-xs font-black not-italic tracking-[.3em] text-[#d8b45a]">PSALM 119:105</span></blockquote>
-<div className="mt-14 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-{[["Sabbath Worship","Sabbath School 9:00 AM - Divine Worship 11:00 AM","/visit"],["Bible Study","Grow deeper in Gods Word together","/resources"],["Community","Ministries for every age and stage","/departments"],["Visit Us","25 Northolt Road, Bluff Hill, Harare","/visit"]].map(([t,d,h])=><a key={t} href={h} className="rounded-3xl border border-white/25 bg-white/10 p-6 backdrop-blur-md transition hover:bg-white/20"><b className="serif text-2xl italic">{t}</b><p className="mt-2 text-sm leading-relaxed text-emerald-50/85">{d}</p><span className="mt-4 block font-black text-[#d8b45a]">Learn more</span></a>)}
+<blockquote className="serif mt-10 max-w-sm border-l border-white/70 pl-5 text-xl italic leading-snug">Your word is a lamp for my feet,<br/>a light on my path.<span className="mt-3 flex items-center gap-3 font-sans text-[11px] font-bold not-italic tracking-[.35em]">PSALM 119:105 <i className="h-px w-10 bg-[#d8b45a]"/></span></blockquote>
+<div className="mt-auto grid gap-4 pt-12 sm:grid-cols-2 xl:grid-cols-4">
+{[["Sabbath Worship","Saturdays at 11:00 AM","Join us for worship, word, and fellowship.","/visit","M8 2v4M16 2v4M3 9h18M5 4h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2zM12 12v6M9 15h6"],["Bible Study","Wednesdays at 7:00 PM","Grow deeper in scripture together.","/resources","M4 19.5A2.5 2.5 0 016.5 17H20V2H6.5A2.5 2.5 0 004 4.5v15zM4 19.5A2.5 2.5 0 006.5 22H20v-5"],["Community","Serving Bluff Hill and Beyond","Outreach, prayer, and family events.","/departments","M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"],["Visit Us","25 Northolt Road","Bluff Hill - All Are Welcome.","/visit","M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1118 0zM12 13a3 3 0 100-6 3 3 0 000 6z"]].map(([t,a,d,h,icon])=><a key={t} href={h} className="group rounded-t-3xl border border-white/35 bg-[#123d2a]/35 p-7 pb-9 shadow-[inset_0_1px_0_rgba(255,255,255,.45)] backdrop-blur-md transition hover:bg-[#123d2a]/55"><svg viewBox="0 0 24 24" fill="none" stroke="#e3c37a" strokeWidth="1.5" className="h-10 w-10"><path d={icon} strokeLinecap="round" strokeLinejoin="round"/></svg><b className="serif mt-5 block text-3xl font-normal">{t}</b><p className="mt-3 leading-relaxed text-white/90">{a}<br/>{d}</p><span className="mt-5 flex items-center gap-6 font-bold">Learn More <span className="transition group-hover:translate-x-1">-&gt;</span></span></a>)}
 </div>
 </div>
 </section>}
