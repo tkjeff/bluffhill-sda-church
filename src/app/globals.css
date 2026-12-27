@@ -7,7 +7,7 @@ input,textarea,select{background:white!important;color:black!important}
 .slowzoom{animation:slowzoom 9s ease-in-out infinite alternate}
 @keyframes kenburns{from{transform:scale(1) translateX(0)}to{transform:scale(1.12) translateX(-1.5%)}} .motion-img{animation:kenburns 14s ease-in-out infinite alternate;transition:transform .6s ease,filter .6s ease} a:hover .motion-img{filter:brightness(1.06)} @keyframes fadeup{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}} main section{animation:fadeup .9s ease both}body{background:#123D2A!important}
 header{background:#123D2A!important;color:white!important}
-header a,header b{color:white!important} header small{color:#4ade80!important}
+header a,header b{color:white!important} header small{color:#e3c37a!important}
 main{background:#123D2A!important;color:white!important}
 main .bg-white{background:#123D2A!important}
 main .bg-\[\#F3F8F4\]{background:#166534!important}
@@ -63,14 +63,12 @@ a,button{transition:all .25s ease}
 .bot-flicker:hover{animation:none;background:#047857}
 
 /* Hero + header readability */
-header small{color:#4ade80!important}
+header small{color:#e3c37a!important}
 main .bg-white\/80{background:#ffffff!important;color:#123D2A!important}
 main section:first-child{margin:0!important}
 
 /* SOUTHERON WHITE GREEN THEME */
 body{background:#ffffff!important}
-header{background:#ffffff!important;color:#123D2A!important;box-shadow:0 2px 18px rgba(21,128,61,.14)}
-header a,header b{color:#123D2A!important} header small{color:#087443!important}
 main{background:linear-gradient(180deg,#ffffff,#F3F8F4)!important;color:#123D2A!important}
 main h1:not(.text-white),main h2:not(.text-white),main h3:not(.text-white){color:#123D2A!important}
 main .text-[#26332B]/70{color:#166534!important}
@@ -102,7 +100,7 @@ main a,main button{transition:all .35s cubic-bezier(.2,.8,.2,1)}
 main article{background:#fff;border:1px solid #E8F0E9;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
 main article:hover{transform:translateY(-6px);box-shadow:0 30px 60px -28px rgba(18,61,42,.35)}
 main article:hover img{transform:scale(1.05)}
-header{backdrop-filter:blur(14px);border-bottom:1px solid #E8F0E9}
+header{backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.14)}
 footer a{opacity:.88}footer a:hover{opacity:1;transform:translateX(3px)}
 input,textarea,select{outline:none}input:focus,textarea:focus,select:focus{border-color:#087443!important;box-shadow:0 0 0 4px #E8F0E9}
 @media(max-width:640px){h1{line-height:1.02!important}}
