@@ -4,7 +4,7 @@ export default function Nav(){const s=useSettings();const path=usePathname();con
 const links=(s.menuLinks?String(s.menuLinks).split("\n").map((l:string)=>l.split("|").map(x=>x.trim())).filter((l:any)=>l[0]&&l[1]):DEF).filter((l:any)=>l[1]!=="/center-of-hope");
 const size=Number(s.navSize||14);
 const btn=(active:boolean)=>"rounded-full border-2 px-6 py-2.5 font-black tracking-[.25em] text-white transition "+(active?"border-white bg-white/10":"border-white/30 hover:border-white");
-return <nav className="relative flex items-center gap-2" style={{fontSize:size}}>{(path.startsWith("/admin")||path.startsWith("/login"))&&<style>{"header{display:none}body{padding-top:0!important}"}</style>}
+return <nav className="relative flex items-center gap-2" style={{fontSize:size}}>
 <a href="/" aria-current={path==="/"?"page":undefined} style={{color:"#ffffff"}} className={btn(path==="/")}>{String(s.homeLabel||"").trim()||"HOME"}</a>
 <button type="button" onClick={()=>setOpen(!open)} className={btn(open||links.some((l:any)=>path.startsWith(l[1])))+" cursor-pointer"}>{open?"CLOSE":(String(s.menuLabel||"").trim()||"MENU")} <span className="text-[#d8b45a]">v</span></button>
 <a href="/login" className={btn(path==="/login")}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="mr-2 inline h-5 w-5 align-[-4px]"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>{String(s.loginLabel||"").trim()||"LOGIN"}</a>
