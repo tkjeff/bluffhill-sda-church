@@ -116,3 +116,6 @@ main section:first-child img{border-radius:0!important}
 .admin-shell img,.admin-shell iframe,.admin-shell video{max-width:100%!important}
 .admin-shell table{display:block;width:100%;overflow-x:auto}
 @media (max-width:1023px){.admin-shell section{padding:16px!important}.admin-shell h2{font-size:30px!important;line-height:1.15;word-break:break-word}.admin-shell .grid{grid-template-columns:minmax(0,1fr)!important}.admin-shell button{max-width:100%;white-space:normal!important;word-break:break-word}.admin-shell [class*="rounded-3xl"]{padding:16px!important;border-radius:20px!important}}
+
+body{padding-top:96px}
+@media(max-width:640px){body{padding-top:150px}}
