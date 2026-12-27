@@ -4,9 +4,9 @@ export function useSettings(){const [s,setS]=useState<any>({});
 useEffect(()=>{fetch("/api/public").then(r=>r.json()).then(j=>setS(j.content?.find((x:any)=>x.key==="settings")?.value||{})).catch(()=>{})},[]);return s}
 const cleanName=(v:any)=>{const t=String(v||"").replace(/\?entity-.*?\?canonical_name=.*?\?/g,"Seventh-day Adventist Church").replace(/[?]/g,"").trim();return t||"Seventh-day Adventist Church"};
 export function HeaderBrand(){const s=useSettings();return <a href="/" className="flex items-center gap-3">
-<img src={s.logo||"/logo.webp"} alt="Church logo" className="h-14 w-14 object-contain"/>
-<span className="leading-tight"><b className="block text-lg text-[#087443]">{cleanName(s.churchName)}</b>
-<small className="font-bold text-[#26332B]/60">{s.tagline||"Bluff Hill SDA Church"}</small></span></a>}
+<img src={s.logo||"/logo.webp"} alt="Church logo" className="h-16 w-16 object-contain drop-shadow-[0_4px_14px_rgba(0,0,0,.45)]"/>
+<span className="leading-tight"><b className="block text-xl tracking-[.18em] text-white drop-shadow">{cleanName(s.churchName)}</b>
+<small className="text-[11px] font-black uppercase tracking-[.35em] text-[#d8b45a]">{s.tagline||"Bluff Hill SDA Church"}</small></span></a>}
 export function FooterInfo(){const s=useSettings();return <>
 <div><div className="flex items-center gap-3"><img src={s.logo||"/logo.webp"} alt="" className="h-14 w-14 object-contain"/>
 <b className="text-xl text-white">{cleanName(s.churchName)}</b></div>
