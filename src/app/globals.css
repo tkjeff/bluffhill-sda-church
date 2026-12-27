@@ -143,3 +143,12 @@ section,article{backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filte
 section[class*="bg-white"],section[class*="bg-[#f"],article[class*="bg-white"]{background-color:rgba(255,255,255,.80)!important}
 section [class*="bg-white"],article [class*="bg-white"]{background-color:rgba(255,255,255,.78)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 footer{background:rgba(11,46,31,.78)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+
+/* leaf background every page */
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:url("/hero.jpg") center/cover no-repeat;animation:heroMove 12s ease-in-out infinite alternate;will-change:transform}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:rgba(6,35,23,.38)}
+section:not([class*="text-white"]){background-color:rgba(255,255,255,.58)!important}
+section[class*="text-white"]{background-color:rgba(11,46,31,.45)!important}
+main{background:transparent!important}
+@keyframes heroMove{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.14) translate(-1.5%,1.5%)}}
+.hero-move,.motion-img{animation:heroMove 12s ease-in-out infinite alternate!important}

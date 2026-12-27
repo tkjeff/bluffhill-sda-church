@@ -8,7 +8,7 @@ const FIELDS=[
  ["oneVoiceTitle","OneVoice / Mission Title","text"],["oneVoiceText","OneVoice / Mission Text","area"],
  ["oneVoiceImage","OneVoice Picture","image"],["heroVideo","Hero Background Video","text"],
 ] as const;
-const DEFAULTS:any={heroTitle:"Bluff Hill SDA Church",heroSubtitle:"Growing in Faith. Living in Hope. Sharing Gods Love.",heroImage:"/hero1.jpg",welcomeTitle:"A Church Family for Everyone",welcomeText:"We are a community of believers committed to following Jesus, studying the Bible, and serving our community. Whether you are exploring faith or looking for a church home, there is a place for you here.",prayingImage:"/praying.jpg"};
+const DEFAULTS:any={heroTitle:"Bluff Hill SDA Church",heroSubtitle:"Growing in Faith. Living in Hope. Sharing Gods Love.",heroImage:"/hero.jpg",welcomeTitle:"A Church Family for Everyone",welcomeText:"We are a community of believers committed to following Jesus, studying the Bible, and serving our community. Whether you are exploring faith or looking for a church home, there is a place for you here.",prayingImage:"/praying.jpg"};
 export default function VisualEditor(){
  const frame=useRef<HTMLIFrameElement>(null);
  const [home,setHome]=useState<any>(DEFAULTS);

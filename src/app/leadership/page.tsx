@@ -4,7 +4,7 @@ const L=(name:string,role:string,desc:string,image:string,level:string)=>({name,
 const def={title:"Church Leadership",intro:"Christ is Head of the church. Pastor, elders, officers and department leaders serve together in order, accountability and mission.",heroImage:"/event-camp.jpg",leaders:[
 L("","Church Pastor","Spiritual oversight, preaching, pastoral care, baptism, mission direction.","/sermon-pastor.jpg","pastor"),
 L("","Head Elder","Supports pastor, worship leadership, member shepherding.","/onevoice27-zim.jpg","top"),
-L("","Church Elders","Prayer, visitation, Sabbath worship, spiritual nurture.","/hero1.jpg","top"),
+L("","Church Elders","Prayer, visitation, Sabbath worship, spiritual nurture.","/hero.jpg","top"),
 L("","Church Board","Planning, decisions, finance oversight, mission coordination.","/church.jpg","top"),
 L("","Church Clerk","Membership, records, announcements, board minutes.","/choir.jpg","officer"),
 L("","Treasurer","Tithe, offerings, budget, financial reporting.","/hero.jpg","officer"),
