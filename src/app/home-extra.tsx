@@ -3,7 +3,7 @@ import {useEffect,useState} from "react";
 export default function HomeExtra(){const [h,setH]=useState<any>({});
 useEffect(()=>{fetch("/api/public").then(r=>r.json()).then(j=>setH(j.content?.find((x:any)=>x.key==="home")?.value||{})).catch(()=>{})},[]);
 if(!h.announcementTitle&&!h.oneVoiceTitle)return null;
-return <>{h.announcementTitle&&<section className="bg-#F3F8F4 px-6 py-10 text-center">
+return <>{h.announcementTitle&&<section data-loc="homeExtra" className="bg-#F3F8F4 px-6 py-10 text-center">
 <p className="font-extrabold tracking-[.3em] text-emerald-800">CHURCH ANNOUNCEMENT</p>
 <h2 className="mt-2 text-4xl font-black text-[#123D2A]">{h.announcementTitle}</h2>
 <p className="mx-auto mt-3 max-w-3xl text-lg text-slate-700">{h.announcementText}</p></section>}

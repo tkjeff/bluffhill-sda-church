@@ -6,7 +6,7 @@ useEffect(()=>{function tick(){const now=new Date();const next=new Date(now);nex
 let add=(6-now.getDay()+7)%7;if(add===0&&now>next)add=7;next.setDate(now.getDate()+add);
 const d=next.getTime()-now.getTime();const days=Math.floor(d/86400000);const hrs=Math.floor(d/3600000)%24;const min=Math.floor(d/60000)%60;const sec=Math.floor(d/1000)%60;
 setT(days+" days "+hrs+" hrs "+min+" min "+sec+" sec")}tick();const id=setInterval(tick,1000);return ()=>clearInterval(id)},[]);
-return <section className="bg-[#123D2A] px-6 py-8 text-center text-white">
+return <section data-loc="countdown" className="bg-[#123D2A] px-6 py-8 text-center text-white">
 <p className="font-extrabold tracking-[.3em] text-emerald-200">NEXT SABBATH DIVINE WORSHIP</p>
 <p className="mt-2 text-3xl font-black sm:text-5xl">{t||"Saturday 11:00 AM"}</p>
 <div className="mt-5 flex flex-wrap justify-center gap-3">

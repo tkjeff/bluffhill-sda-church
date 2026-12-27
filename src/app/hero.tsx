@@ -3,7 +3,7 @@ const slides=["/hero1.jpg","/choir.jpg","/hero4.jpg","/bible-study.jpg"];
 export default function Hero(){const [i,setI]=useState(0);const [cms,setCms]=useState<any>({});
 useEffect(()=>{fetch("/api/public").then(r=>r.json()).then(j=>setCms(j.content?.find((c:any)=>c.key==="home")?.value||{})).catch(()=>{})},[]);
 useEffect(()=>{const t=setInterval(()=>setI(v=>(v+1)%slides.length),5200);return ()=>clearInterval(t)},[]);
-return <section className="relative isolate flex min-h-[100svh] w-full max-w-none flex-col overflow-hidden bg-[#0b2e1f] text-white">
+return <section data-loc="hero" className="relative isolate flex min-h-[100svh] w-full max-w-none flex-col overflow-hidden bg-[#0b2e1f] text-white">
 {cms.heroVideo?<video src={cms.heroVideo} autoPlay muted loop playsInline className="absolute inset-0 -z-20 h-full w-full object-cover"/>:<img src={cms.heroImage||"/hero.jpg"} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover"/>}
 <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#062417]/95 via-[#0b3d28]/75 to-[#0b3d28]/20"/>
 <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#04170f]/90 via-transparent to-black/20"/>

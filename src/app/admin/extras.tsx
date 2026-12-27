@@ -1,9 +1,9 @@
 "use client";
 import {useState} from "react";
-import MediaUpload from "./upload";import AllBlocks from "./all-blocks";
+import MediaUpload from "./upload";import AllBlocks from "./all-blocks";import LocationVisual from "./location-visual";
 export default function Extras({d,tab,save}:any){
 const get=(k:string)=>d.content?.find((c:any)=>c.key===k+"_draft")?.value||d.content?.find((c:any)=>c.key===k)?.value||{};
-const [q,setQ]=useState("");const [filter,setFilter]=useState("all");
+const [q,setQ]=useState("");const [loc,setLoc]=useState<any>(()=>{const v=get("location");return {...v,pages:{home:["header","hero","countdown","welcome","ministries","sermonsEvents","impact","homeExtra","faith","chatbot","footer","sticky"],about:["header","content","chatbot","footer","sticky"],visit:["header","content","chatbot","footer","sticky"],departments:["header","content","chatbot","footer","sticky"],events:["header","content","chatbot","footer","sticky"],resources:["header","content","chatbot","footer","sticky"],giving:["header","content","chatbot","footer","sticky"],beliefs:["header","content","chatbot","footer","sticky"],leadership:["header","content","chatbot","footer","sticky"],blog:["header","content","chatbot","footer","sticky"],contact:["header","content","chatbot","footer","sticky"],login:["header","content","chatbot","footer","sticky"],prayer:["header","content","chatbot","footer","sticky"],...(v.pages||{})},hidden:v.hidden||{},shape:v.shape||{},width:v.width||{},align:v.align||{}}});const [filter,setFilter]=useState("all");
 const [media,setMedia]=useState<any>({});const [newUser,setNewUser]=useState<any>({role:"editor"});const [pageKey,setPageKey]=useState("page_about");const [pages,setPages]=useState<any>({page_about:get("page_about"),page_contact:get("page_contact"),page_giving:get("page_giving"),page_privacy:get("page_privacy"),page_beliefs:get("page_beliefs"),page_prayer:get("page_prayer")});const [visitPage,setVisitPage]=useState<any>(get("visit"));const [leadPage,setLeadPage]=useState<any>(get("leadership"));const [bot,setBot]=useState<any>(get("bot"));const [set,setSet]=useState<any>(get("settings"));
 const field=(obj:any,setObj:any,k:string,label:string,area=false)=><label className="block"><span className="text-sm font-black text-[#123D2A]">{label}</span>{area?<textarea rows={4} value={obj[k]||""} onChange={e=>setObj({...obj,[k]:e.target.value})} className="mt-1 w-full rounded-xl border border-emerald-100 p-3"/>:<input value={obj[k]||""} onChange={e=>setObj({...obj,[k]:e.target.value})} className="mt-1 w-full rounded-xl border border-emerald-100 p-3"/>}</label>;
 const draftButtons=(key:string,value:any)=><div className="flex flex-wrap gap-2 pt-2">
@@ -11,6 +11,7 @@ const draftButtons=(key:string,value:any)=><div className="flex flex-wrap gap-2 
 <button onClick={()=>save({type:"publish-content",key},"Published live.")} className="rounded-full bg-[#087443] px-6 py-3 font-black text-white">Publish Live</button>
 <button onClick={()=>save({type:"discard-draft",key},"Draft discarded.")} className="rounded-full bg-red-100 px-6 py-3 font-black text-red-700">Discard</button></div>;
 
+if(tab==="Location Setting")return <LocationVisual loc={loc} setLoc={setLoc} draftButtons={draftButtons}/>;
 if(tab==="All Page Blocks")return <AllBlocks/>;
 if(tab==="Prayer Inbox"){const list=(d.prayers||[]).filter((x:any)=>(filter==="all"||(x.status||"new")===filter)&&JSON.stringify(x).toLowerCase().includes(q.toLowerCase()));
 return <div className="mt-6 rounded-3xl bg-white p-6 shadow-sm">
